@@ -59,7 +59,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   font-size: 1rem;
   font-weight: 700;
 }
-.bioheader + p { margin-bottom: 0; }
+#bio p { margin: 0; }
 
 .paper { padding-bottom: 8px; }
 .paper > a:first-child { text-decoration: none; }
@@ -149,6 +149,7 @@ img.external-link {
 
 @media (max-width: 600px) {
   :root { --pad: 20px; }
+  #splash { height: 190px; object-fit: cover; object-position: 78% 30%; }
   #contact { font-size: 1.15rem; }
   #reader-title { font-size: 1.6rem; }
   #reader-body img { max-width: 100%; }
