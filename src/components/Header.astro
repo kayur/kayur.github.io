@@ -1,9 +1,13 @@
 ---
 interface Props { current?: 'home' | 'blog' }
 const { current = 'home' } = Astro.props;
+const onHome = current === 'home';
 ---
-<header id="contact">
-  <a class="bold" href="/" aria-current={current === 'home' ? 'page' : undefined}>Kayur Patel</a>
-  <span aria-hidden="true">|</span>
-  <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
+<header class="nav">
+  <a class="nav-name" href="/" aria-current={onHome ? 'page' : undefined}>Kayur Patel</a>
+  <nav aria-label="Site">
+    <a href={onHome ? '#work' : '/#work'}>Work</a>
+    <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Writing</a>
+    <a href={onHome ? '#papers' : '/#papers'}>Papers</a>
+  </nav>
 </header>

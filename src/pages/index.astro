@@ -1,121 +1,186 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { loadPapers, SELF } from '../lib/papers.js';
+import { loadPosts } from '../lib/posts.js';
+import { formatDate } from '../lib/dates.js';
 
 const groups = loadPapers();
+const papers = groups.flatMap((g) => g.papers.map((p) => ({ ...p, group: g.name })))
+  .sort((a, b) => b.year - a.year);
+const { posts, ledger } = await loadPosts();
+const latest = posts[0];
+const recentYears = ledger.slice(0, 4);
+
+// Career, newest first. Words are from the bio on the current site.
+const work = [
+  {
+    place: 'Meta Superintelligence Labs',
+    line: 'Next-generation AI experiences.',
+    body: 'I joined after Meta acquired Malleable. I work across design, engineering, and product, created a prototyping team, and explored multiplayer and contextual AI experiences.',
+  },
+  {
+    place: 'Malleable',
+    line: 'Co-founder. Acquired by Meta before launch.',
+    body: 'We explored how AI could make groups of people more effective, built frontier prototypes in deep research, UI generation, and multiplayer AI collaboration, then turned those ideas into a product.',
+  },
+  {
+    place: 'Apple',
+    line: 'How machine learning shapes user experience.',
+    body: 'Good models did not lead to great products. I worked with the design studio to understand how machine learning impacts user experience, and built ML-based products and experiences on that understanding.',
+    links: [
+      { label: 'WWDC 2019 talk', href: 'https://developer.apple.com/videos/play/wwdc2019/803/' },
+      { label: 'Human Interface Guidelines for ML', href: 'https://developer.apple.com/design/human-interface-guidelines/machine-learning' },
+    ],
+  },
+  {
+    place: 'Google',
+    line: 'Started and led Colaboratory.',
+    body: 'Part of Google Research, now Google AI. I helped teach the first large scale machine learning and data science courses at Google, and taught one of the first data science courses at Columbia University.',
+    links: [{ label: 'Colab', href: 'https://colab.research.google.com' }],
+  },
+  {
+    place: 'University of Washington',
+    line: 'PhD on why ML tools are hard to use.',
+    body: 'I studied machine learning engineers, understood their workflows, and built tools to make their jobs easier. The underlying findings are still relevant a decade later.',
+    links: [{ label: 'Thesis (PDF)', href: '/papers/thesis.pdf' }],
+  },
+  {
+    place: 'Stanford',
+    line: 'Masters in machine learning.',
+    body: 'I was in the room when Stanford decided to build a car for the DARPA Grand Challenge, and moonlit in Jeremy Bailenson’s virtual reality lab.',
+    links: [
+      { label: 'First Stanford paper on self driving cars', href: '/papers/icac2005.pdf' },
+      { label: 'Learning physical skills in VR', href: '/papers/presence2006.pdf' },
+    ],
+  },
+  {
+    place: 'Carnegie Mellon',
+    line: 'Computer science, machine learning, and design.',
+    body: 'A research team there built speech systems on wearable computers with head mounted displays. It set the groundwork for everything since.',
+    links: [{ label: 'Video', href: '/videos/symphony.m4v' }],
+  },
+];
 ---
 <Base
   title="Kayur Patel"
   description="Kayur Patel works across design, engineering, and product to make machine learning more useful and easier to use."
 >
-  <img id="splash" src="/images/me.crop.1000px.jpg" width="1000" height="309" alt="Kayur Patel, in a flat cap and glasses, looking out over the deck of a ship.">
   <Header current="home" />
 
   <main>
-    <section id="about">
-      <p>
-        I'm at Meta Super Intelligence Labs. I work across design, engineering, and product to make
-        machine learning more useful and easier to use. I'm motivated by the following observation:
-      </p>
-      <p>
-        Over the last two decades, the machine learning community has made amazing progress.
-        Computers can recognize speech, diagnose cancer, and drive cars. Computers can do things
-        that we could barely imagine years ago. So why aren’t there more products that use
-        machine learning? Why do we need machine learning PhDs to train successful models? Why
-        is building software powered by machine learning so hard? I think about these questions,
-        search for answers, and in the process, end up building software that makes it easier for
-        more people to use machine learning.
+    <section class="hero">
+      <h1 class="hero-line">
+        I work across design, engineering, and product to make machine learning more useful and easier to use.
+      </h1>
+      <p class="hero-now">
+        Now at Meta Superintelligence Labs. Before that I co-founded Malleable, worked on machine learning
+        experiences at Apple, and started <a href="https://colab.research.google.com">Colaboratory</a> at Google.
       </p>
     </section>
 
-    <section id="bio">
-      <p>
-        I’ve been lucky. I’ve studied at some amazing places, worked with great people, and
-        created things I’m proud of. Happy to tell you the full story over coffee, but here
-        are some highlights:
-      </p>
+    <figure class="photo">
+      <img src="/images/me.crop.1000px.jpg" width="1000" height="309" alt="Kayur Patel, in a flat cap and glasses, on the deck of a ship.">
+    </figure>
 
-      <h2 class="bioheader">Meta</h2>
-      <p>
-        I joined Meta Super Intelligence Labs after Meta acquired Malleable. I work across design,
-        engineering, and product on next-generation AI experiences. I created a prototyping team,
-        and explored multiplayer and contextual AI experiences.
-      </p>
-
-      <h2 class="bioheader">Malleable</h2>
-      <p>
-        I co-founded Malleable to explore how AI could make groups of people more effective. We built
-        frontier prototypes in deep research, UI generation, and multiplayer AI collaboration, then
-        turned those ideas into a product. Meta acquired the company before launch.
-      </p>
-
-      <h2 class="bioheader">Apple</h2>
-      <p>
-        I noticed that good machine learning models did not lead to great products. I worked
-        with the design studio to understand how machine learning impacts user experience, and
-        based on that understanding, created machine-learning-based products and experiences
-        that people love. We shared what we learned at
-        <a href="https://developer.apple.com/videos/play/wwdc2019/803/">WWDC</a> and released
-        <a href="https://developer.apple.com/design/human-interface-guidelines/machine-learning">new
-        human-interface guidelines for machine learning</a>.
-      </p>
-
-      <h2 class="bioheader">Google</h2>
-      <p>
-        I wanted to make it easier for teams to work with data and machine learning, so I started
-        and led the <a href="https://colab.research.google.com">Colaboratory</a> team as part of
-        Google Research, now Google AI. I also got to watch the rise of Google as an AI-first company,
-        help teach the first large scale machine learning and data science courses at Google, and
-        teach one of the first data science courses at Columbia University.
-      </p>
-
-      <h2 class="bioheader">University of Washington</h2>
-      <p>
-        I noticed that machine learning tools were hard to use and often used improperly. I studied
-        machine learning engineers, understood their workflows, and built tools to make their jobs
-        easier. I wrote a <a href="/papers/thesis.pdf">thesis</a> that I’m proud of and whose
-        underlying findings are still relevant a decade later.
-      </p>
-
-      <h2 class="bioheader">Stanford</h2>
-      <p>
-        I wanted to learn more about machine learning, so I started a machine learning focused masters
-        at Stanford. I happened to be in the room when Stanford decided to build a car for DARPA Grand
-        Challenge and got to write the <a href="/papers/icac2005.pdf">first paper from Stanford on self
-        driving cars</a>. I also moonlit in Jeremy Bailenson's virtual reality lab studying how people
-        <a href="/papers/presence2006.pdf">learn physical skills in VR settings</a>.
-      </p>
-
-      <h2 class="bioheader">Carnegie Mellon</h2>
-      <p>
-        A series of disconnected, seemingly random events and interactions led me to study at Carnegie
-        Mellon, take classes in computer science, machine learning, and design, work with a research
-        team that built <a href="/videos/symphony.m4v">speech systems on wearable computers with head
-        mounted displays</a>, and apply to graduate school. These experiences set the groundwork for
-        everything I’ve done since.
-      </p>
+    <section class="question" aria-labelledby="q">
+      <div class="question-inner">
+        <h2 id="q" class="question-big">
+          So why aren’t there more products that use machine learning?
+        </h2>
+        <p>
+          Over the last two decades, the machine learning community has made amazing progress. Computers can
+          recognize speech, diagnose cancer, and drive cars. Why do we need machine learning PhDs to train successful
+          models? Why is building software powered by machine learning so hard? I think about these questions, search
+          for answers, and in the process, end up building software that makes it easier for more people to use
+          machine learning.
+        </p>
+      </div>
     </section>
 
-    <section id="publications">
-      {groups.map((group) => (
-        <>
-          <h2 class="pubheader">{group.name}</h2>
-          {group.papers.map((paper) => (
-            <div class="paper">
-              <a href={paper.href}>
-                {paper.authors.map((name, i) => (
-                  <>{i > 0 && ', '}{name === SELF ? <span class="self">{name}</span> : name}</>
-                ))}. {paper.title}. <span class="proceedings">{paper.venue}</span> ({paper.year}).
-                <img class="external-link" alt="PDF">
-              </a>
-              {paper.external && (
-                <a class="paper-alt" href={paper.external}>ACM</a>
+    <section id="work" class="work" aria-labelledby="work-h">
+      <h2 id="work-h" class="section-h">Work</h2>
+      <ol class="work-list">
+        {work.map((w) => (
+          <li class="work-row">
+            <h3 class="work-place">{w.place}</h3>
+            <div class="work-text">
+              <p class="work-line">{w.line}</p>
+              <p class="work-body">{w.body}</p>
+              {w.links && (
+                <p class="work-links">
+                  {w.links.map((l) => <a href={l.href}>{l.label}</a>)}
+                </p>
               )}
             </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="writing" aria-labelledby="writing-h">
+      <div class="writing-head">
+        <h2 id="writing-h" class="section-h">Writing</h2>
+        <p class="writing-intro">
+          Since 2018 I’ve written down goals at the start of each year and checked them at the end.
+          Family, fitness, work, and whatever else is going on.
+        </p>
+      </div>
+      <ul class="years">
+        {recentYears.map((y) => (
+          <li class="year">
+            <span class="year-n">{y.year}</span>
+            {y.goals ? <a class="year-link" href={y.goals.url}>Goals</a> : <span class="year-link is-empty">Goals</span>}
+            {y.recap ? <a class="year-link" href={y.recap.url}>Recap</a> : <span class="year-link is-empty">Recap, December</span>}
+          </li>
+        ))}
+      </ul>
+      <p class="writing-more">
+        Latest: <a href={latest.url}>{latest.post.data.title}</a>, {formatDate(latest.post.data.date)}.
+        <a href="/blog/">Every year back to 2018</a>
+      </p>
+    </section>
+
+    <section id="papers" class="papers" aria-labelledby="papers-h">
+      <h2 id="papers-h" class="section-h">Papers</h2>
+      <ol class="paper-list">
+        {papers.slice(0, 8).map((p) => (
+          <li class="paper-row">
+            <span class="paper-year">{p.year}</span>
+            <div>
+              <a class="paper-title" href={p.href}>{p.title}</a>
+              <p class="paper-meta">
+                <span class="paper-venue">{p.venue}</span>
+                {p.authors.map((name, i) => (
+                  <>{i > 0 ? ', ' : ' · '}{name === SELF ? <strong>{name}</strong> : name}</>
+                ))}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <details class="more-papers">
+        <summary>{papers.length - 8} earlier papers</summary>
+        <ol class="paper-list">
+          {papers.slice(8).map((p) => (
+          <li class="paper-row">
+            <span class="paper-year">{p.year}</span>
+            <div>
+              <a class="paper-title" href={p.href}>{p.title}</a>
+              <p class="paper-meta">
+                <span class="paper-venue">{p.venue}</span>
+                {p.authors.map((name, i) => (
+                  <>{i > 0 ? ', ' : ' · '}{name === SELF ? <strong>{name}</strong> : name}</>
+                ))}
+              </p>
+            </div>
+          </li>
           ))}
-        </>
-      ))}
+        </ol>
+      </details>
     </section>
   </main>
+
+  <Footer />
 </Base>

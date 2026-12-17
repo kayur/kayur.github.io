@@ -1,21 +1,61 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
-import { formatDate, slugOf } from '../../lib/dates.js';
+import Footer from '../../components/Footer.astro';
+import { loadPosts } from '../../lib/posts.js';
+import { formatDate } from '../../lib/dates.js';
 
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const { ledger, notes } = await loadPosts();
+
+const cell = (p) => p && {
+  url: p.url,
+  title: p.post.data.title,
+  date: formatDate(p.post.data.date),
+  summary: p.post.data.description,
+  thumb: p.thumb,
+};
 ---
-<Base title="Blog | Kayur Patel" description="Yearly goals, recaps, and notes from Kayur Patel.">
+<Base title="Writing | Kayur Patel" description="Goals at the start of each year, a recap at the end. Kayur Patel, since 2018.">
   <Header current="blog" />
-  <main id="posts">
-    {posts.map((post) => (
-      <a href={`/blog/${slugOf(post)}/`} class="post-item">
-        <h2 class="post-title">{post.data.title}</h2>
-        <p class="post-meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time> · {post.data.readTime}</p>
-        <p class="post-summary">{post.data.description}</p>
-      </a>
-    ))}
+  <main class="ledger-page">
+    <header class="ledger-head">
+      <h1 class="page-h">Goals and recaps</h1>
+      <p class="ledger-intro">
+        Since 2018 I’ve written down goals at the start of each year and checked them at the end.
+        Read across a row to see how a year went.
+      </p>
+    </header>
+
+    <div class="ledger" role="list">
+      <div class="ledger-cols" aria-hidden="true"><span></span><span>Goals</span><span>Recap</span></div>
+      {ledger.map((y) => (
+        <section class="ledger-row" role="listitem" aria-label={String(y.year)}>
+          <h2 class="ledger-year">{y.year}</h2>
+          {[cell(y.goals), cell(y.recap)].map((c, i) => c ? (
+            <a class="entry" href={c.url}>
+              {c.thumb && <img class="entry-img" src={c.thumb} alt="" width="480" height="320" loading="lazy">}
+              <span class="entry-kind">{i === 0 ? 'Goals' : 'Recap'}</span>
+              <span class="entry-title">{c.title}</span>
+              <span class="entry-date">{c.date}</span>
+              <span class="entry-summary">{c.summary}</span>
+            </a>
+          ) : (
+            <div class="entry is-empty"><span class="entry-kind">{i === 0 ? 'Goals' : 'Recap'}</span><span class="entry-title">Not written yet</span></div>
+          ))}
+        </section>
+      ))}
+    </div>
+
+    {notes.length > 0 && (
+      <section class="notes">
+        <h2 class="section-h">Also</h2>
+        <ul>
+          {notes.map((n) => (
+            <li><a href={n.url}>{n.post.data.title}</a>, {formatDate(n.post.data.date)}</li>
+          ))}
+        </ul>
+      </section>
+    )}
   </main>
+  <Footer />
 </Base>
