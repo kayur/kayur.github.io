@@ -32,7 +32,7 @@ I caught Cat in a moment of weakness: we spent one of our recent dates discussin
 - **Do one rep of 10 pull-ups.** Self explanatory. I used to be able to do 10 pull ups. When I could, I was stronger and my shoulder hurt less.
 - **Track my mood for 200 days.** There were a lot of changes last year, lots of excitement and a lot of stress. At times, I felt out of control, and this year the change will be even more intense. Tracking my mental state should keep me anchored.
 - **Eat less than 183 processed, fried, or red meat meals.** That’s one meat meal every other day. This goal is both harder and easier than last year. It’s harder because it’s just less. But it’s easier because I’m relaxing the definition of meat meal. As I work out more, I want an easy, healthy protein source like grilled or roasted chicken. And since my motivation is primarily health related, I’m gonna include white meat in the OK category.
-- **Do a knee rehab program.** After I posted my [2023 recap](https://kayur.medium.com/2023-recap-90d053f31ae4), friends and family pointed me to [Knees over Toes](https://www.youtube.com/@TheKneesovertoesguy). I did some research and folks seem to have reduced knee pain. I’m gonna try it (or [some variant](https://chasemountains.io/mountain-proof-knees/)), worst case I’ll strengthen supporting muscles and gain flexibility.
+- **Do a knee rehab program.** After I posted my [2023 recap](/blog/2023-recap/), friends and family pointed me to [Knees over Toes](https://www.youtube.com/@TheKneesovertoesguy). I did some research and folks seem to have reduced knee pain. I’m gonna try it (or [some variant](https://chasemountains.io/mountain-proof-knees/)), worst case I’ll strengthen supporting muscles and gain flexibility.
 
 
 ## Personal (Kids)

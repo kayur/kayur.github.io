@@ -1,4 +1,9 @@
-<div id="header">
-  <span class="bold">Kayur Patel</span> |
-  <a href="/index.html">Home</a>
-</div>
+---
+interface Props { current?: 'home' | 'blog' }
+const { current = 'home' } = Astro.props;
+---
+<header id="contact">
+  <a class="bold" href="/" aria-current={current === 'home' ? 'page' : undefined}>Kayur Patel</a>
+  <span aria-hidden="true">|</span>
+  <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
+</header>

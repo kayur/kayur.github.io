@@ -1,20 +1,21 @@
 ---
 import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import { formatDate, slugOf } from '../../lib/dates.js';
 
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const latestSlug = posts[0].id.replace(/\.md$/, '');
-const latestUrl = `/blog/${latestSlug}/`;
 ---
-<!doctype html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content={`0;url=${latestUrl}`}>
-    <link rel="canonical" href={latestUrl}>
-    <title>Redirecting…</title>
-  </head>
-  <body>
-    <a href={latestUrl}>Go to latest post</a>
-  </body>
-</html>
+<Base title="Blog | Kayur Patel" description="Yearly goals, recaps, and notes from Kayur Patel.">
+  <Header current="blog" />
+  <main id="posts">
+    {posts.map((post) => (
+      <a href={`/blog/${slugOf(post)}/`} class="post-item">
+        <h2 class="post-title">{post.data.title}</h2>
+        <p class="post-meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time> · {post.data.readTime}</p>
+        <p class="post-summary">{post.data.description}</p>
+      </a>
+    ))}
+  </main>
+</Base>
