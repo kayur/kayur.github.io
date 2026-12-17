@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { loadPapers, SELF } from '../lib/papers.js';
+
+const groups = loadPapers();
+---
+<Base
+  title="Kayur Patel"
+  description="Kayur Patel works across design, engineering, and product to make machine learning more useful and easier to use."
+>
+  <img id="splash" src="/images/me.crop.1000px.jpg" width="1000" height="309" alt="Kayur Patel, in a flat cap and glasses, looking out over the deck of a ship.">
+  <Header current="home" />
+
+  <main>
+    <section id="about">
+      <p>
+        I'm at Meta Super Intelligence Labs. I work across design, engineering, and product to make
+        machine learning more useful and easier to use. I'm motivated by the following observation:
+      </p>
+      <p>
+        Over the last two decades, the machine learning community has made amazing progress.
+        Computers can recognize speech, diagnose cancer, and drive cars. Computers can do things
+        that we could barely imagine years ago. So why aren’t there more products that use
+        machine learning? Why do we need machine learning PhDs to train successful models? Why
+        is building software powered by machine learning so hard? I think about these questions,
+        search for answers, and in the process, end up building software that makes it easier for
+        more people to use machine learning.
+      </p>
+    </section>
+
+    <section id="bio">
+      <p>
+        I’ve been lucky. I’ve studied at some amazing places, worked with great people, and
+        created things I’m proud of. Happy to tell you the full story over coffee, but here
+        are some highlights:
+      </p>
+
+      <h2 class="bioheader">Meta</h2>
+      <p>
+        I joined Meta Super Intelligence Labs after Meta acquired Malleable. I work across design,
+        engineering, and product on next-generation AI experiences. I created a prototyping team,
+        and explored multiplayer and contextual AI experiences.
+      </p>
+
+      <h2 class="bioheader">Malleable</h2>
+      <p>
+        I co-founded Malleable to explore how AI could make groups of people more effective. We built
+        frontier prototypes in deep research, UI generation, and multiplayer AI collaboration, then
+        turned those ideas into a product. Meta acquired the company before launch.
+      </p>
+
+      <h2 class="bioheader">Apple</h2>
+      <p>
+        I noticed that good machine learning models did not lead to great products. I worked
+        with the design studio to understand how machine learning impacts user experience, and
+        based on that understanding, created machine-learning-based products and experiences
+        that people love. We shared what we learned at
+        <a href="https://developer.apple.com/videos/play/wwdc2019/803/">WWDC</a> and released
+        <a href="https://developer.apple.com/design/human-interface-guidelines/machine-learning">new
+        human-interface guidelines for machine learning</a>.
+      </p>
+
+      <h2 class="bioheader">Google</h2>
+      <p>
+        I wanted to make it easier for teams to work with data and machine learning, so I started
+        and led the <a href="https://colab.research.google.com">Colaboratory</a> team as part of
+        Google Research, now Google AI. I also got to watch the rise of Google as an AI-first company,
+        help teach the first large scale machine learning and data science courses at Google, and
+        teach one of the first data science courses at Columbia University.
+      </p>
+
+      <h2 class="bioheader">University of Washington</h2>
+      <p>
+        I noticed that machine learning tools were hard to use and often used improperly. I studied
+        machine learning engineers, understood their workflows, and built tools to make their jobs
+        easier. I wrote a <a href="/papers/thesis.pdf">thesis</a> that I’m proud of and whose
+        underlying findings are still relevant a decade later.
+      </p>
+
+      <h2 class="bioheader">Stanford</h2>
+      <p>
+        I wanted to learn more about machine learning, so I started a machine learning focused masters
+        at Stanford. I happened to be in the room when Stanford decided to build a car for DARPA Grand
+        Challenge and got to write the <a href="/papers/icac2005.pdf">first paper from Stanford on self
+        driving cars</a>. I also moonlit in Jeremy Bailenson's virtual reality lab studying how people
+        <a href="/papers/presence2006.pdf">learn physical skills in VR settings</a>.
+      </p>
+
+      <h2 class="bioheader">Carnegie Mellon</h2>
+      <p>
+        A series of disconnected, seemingly random events and interactions led me to study at Carnegie
+        Mellon, take classes in computer science, machine learning, and design, work with a research
+        team that built <a href="/videos/symphony.m4v">speech systems on wearable computers with head
+        mounted displays</a>, and apply to graduate school. These experiences set the groundwork for
+        everything I’ve done since.
+      </p>
+    </section>
+
+    <section id="publications">
+      {groups.map((group) => (
+        <>
+          <h2 class="pubheader">{group.name}</h2>
+          {group.papers.map((paper) => (
+            <div class="paper">
+              <a href={paper.href}>
+                {paper.authors.map((name, i) => (
+                  <>{i > 0 && ', '}{name === SELF ? <span class="self">{name}</span> : name}</>
+                ))}. {paper.title}. <span class="proceedings">{paper.venue}</span> ({paper.year}).
+                <img class="external-link" alt="PDF">
+              </a>
+              {paper.external && (
+                <a class="paper-alt" href={paper.external}>ACM</a>
+              )}
+            </div>
+          ))}
+        </>
+      ))}
+    </section>
+  </main>
+</Base>

@@ -11,7 +11,7 @@ tags:
 ![I live with these two anti-vaxxers / anti-maskers. I’ve tried talking to them, but they won’t listen to reason.](/blog/images/2022-goals/1.jpeg)
 *I live with these two anti-vaxxers / anti-maskers. I’ve tried talking to them, but they won’t listen to reason.*
 
-[Last year was rough](https://kayur.medium.com/2021-recap-6a6a7005f62a), and some of that spilled into 2022.
+[Last year was rough](/blog/2021-recap/), and some of that spilled into 2022.
 
 We caught COVID at the beginning of the year, at the peak of the Omicron wave. We’re fine. Nobody got super sick. Nobody is in the hospital. But managing two toddlers while working was hard.
 

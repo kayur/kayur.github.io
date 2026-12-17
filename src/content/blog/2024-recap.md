@@ -11,7 +11,7 @@ tags:
 ![Does anyone know where Daslas is?](/blog/images/2024-recap/1.jpeg)
 *Does anyone know where Daslas is?*
 
-We settled into a new normal with lots of travel for Cat, a big tech job for me, and the kids transitioning schools. It was a busy year overall, but still marked by pretty good progress — let’s dive in my [2024 goals](https://kayur.medium.com/2024-goals-ddbcf07d8f13).
+We settled into a new normal with lots of travel for Cat, a big tech job for me, and the kids transitioning schools. It was a busy year overall, but still marked by pretty good progress — let’s dive in my [2024 goals](/blog/2024-goals/).
 
 
 ## Successes

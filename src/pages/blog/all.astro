@@ -1,39 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
-import Header from '../../components/Header.astro';
-
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// Old URL for the post list. The list now lives at /blog/.
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kayur Patel — Blog</title>
-    <link rel="stylesheet" href="/blog/blog.css">
-    <!-- Cloudflare Web Analytics -->
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aef063b1528b4901bd79f57e475da52b"}'></script>
-    <!-- End Cloudflare Web Analytics -->
+    <meta http-equiv="refresh" content="0;url=/blog/">
+    <link rel="canonical" href="/blog/">
+    <title>Blog | Kayur Patel</title>
   </head>
-  <body>
-    <Header />
-
-    <div id="posts">
-      {posts.map((post) => {
-        const date = post.data.date.toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        });
-        return (
-          <a href={`/blog/${post.id.replace(/\.md$/, '')}/`} class="post-item">
-            <p class="post-title">{post.data.title}</p>
-            <p class="post-meta">{date}</p>
-            <p class="post-summary">{post.data.description}</p>
-          </a>
-        );
-      })}
-    </div>
-  </body>
+  <body><a href="/blog/">All posts</a></body>
 </html>
