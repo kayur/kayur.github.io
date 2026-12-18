@@ -6,7 +6,7 @@ import { formatDate } from '../lib/dates.js';
 
 interface Link { title: string; url: string }
 interface Props {
-  frontmatter: { title: string; date: Date; description: string; readTime: string; image?: string };
+  frontmatter: { title: string; date: Date; description: string; image?: string };
   prev?: Link | null;
   next?: Link | null;
   pair?: (Link & { label: string }) | null;
@@ -23,7 +23,7 @@ const { frontmatter, prev, next, pair } = Astro.props;
       <h1 class="post-h">{frontmatter.title}</h1>
       <p class="post-date">
         <time datetime={frontmatter.date.toISOString().slice(0, 10)}>{formatDate(frontmatter.date)}</time>
-        <span> · {frontmatter.readTime}</span>
+        
       </p>
       {pair && <p class="post-pair">{pair.label} <a href={pair.url}>{pair.title}</a></p>}
     </header>

@@ -13,16 +13,7 @@ const { posts, ledger } = await loadPosts();
 const latest = posts[0];
 const writingYears = [...ledger].sort((a, b) => a.year - b.year);
 
-// Papers as a strip plot: one column per year, one dot per paper.
-const firstYear = Math.min(...papers.map((p) => p.year));
-const lastYear = Math.max(...papers.map((p) => p.year));
-const paperYears = [];
-for (let y = firstYear; y <= lastYear; y++) {
-  paperYears.push({ year: y, papers: papers.filter((p) => p.year === y) });
-}
-const tallest = Math.max(...paperYears.map((y) => y.papers.length));
-
-// Chapters, newest first. Words are from the bio on the current site.
+// Career stops, newest first in this list. Words are from the bio on the current site.
 const chapters = [
   {
     place: 'Meta Superintelligence Labs',
@@ -71,22 +62,55 @@ const chapters = [
     links: [{ label: 'Video', href: '/videos/symphony.m4v' }],
   },
 ];
-const total = chapters.length;
+// The path reads left to right in time, so the oldest stop comes first.
+const stops = [...chapters].reverse();
+const current = stops.length - 1;
+
+// A few things to open, each one already named and linked on the current site.
+const work = [
+  {
+    org: 'Google',
+    title: 'Colaboratory',
+    line: 'I started and led the Colaboratory team at Google Research.',
+    href: 'https://colab.research.google.com',
+    cta: 'Open Colab',
+  },
+  {
+    org: 'Apple',
+    title: 'Human Interface Guidelines for machine learning',
+    line: 'What we learned with the design studio about how machine learning shapes user experience.',
+    href: 'https://developer.apple.com/design/human-interface-guidelines/machine-learning',
+    cta: 'Read the guidelines',
+  },
+  {
+    org: 'Apple, WWDC 2019',
+    title: 'Designing Great ML Experiences',
+    line: 'The talk where we shared those lessons with developers.',
+    href: 'https://developer.apple.com/videos/play/wwdc2019/803/',
+    cta: 'Watch the talk',
+  },
+  {
+    org: 'University of Washington',
+    title: 'Lowering the Barrier to Applying Machine Learning',
+    line: 'My thesis on why machine learning tools are hard to use, and tools that make the work easier.',
+    href: '/papers/thesis.pdf',
+    cta: 'Read the thesis (PDF)',
+  },
+];
 ---
 <Base
   title="Kayur Patel"
   description="Kayur Patel works across design, engineering, and product to make machine learning more useful and easier to use."
 >
-  <div class="band band-slate hero" data-stratum="Top">
+  <div class="band band-slate hero">
     <Header current="home" />
     <canvas class="fit" aria-hidden="true"></canvas>
     <div class="hero-text">
-      <p class="eyebrow">Kayur Patel</p>
-      <h1 class="hero-line">I make machine learning more useful and easier to use.</h1>
-      <p class="hero-now">
-        Now at Meta Superintelligence Labs. Before that, Malleable, Apple, and
-        <a href="https://colab.research.google.com">Colaboratory</a> at Google.
-      </p>
+      <img class="portrait" src="/images/portrait.jpg" alt="Kayur Patel" width="160" height="160">
+      <div>
+        <h1 class="hero-line">Hi, I’m Kayur.</h1>
+        <p class="hero-now">Now at Meta Superintelligence Labs.</p>
+      </div>
     </div>
     <div class="fit-controls">
       <p class="fit-caption">A Gaussian process, fit live. Click to add a point, drag one to move it.</p>
@@ -95,8 +119,12 @@ const total = chapters.length;
   </div>
 
   <main>
-    <section class="band band-blue question" data-stratum="Question" aria-labelledby="q">
-      <div class="wrap">
+    <section class="band band-blue question" aria-labelledby="q">
+      <div class="wrap question-grid">
+        <p class="question-lead">
+          I work across design, engineering, and product to make machine learning more useful and easier to use.
+          I’m motivated by one question:
+        </p>
         <h2 id="q" class="question-big">So why aren’t there more products that use machine learning?</h2>
         <p class="question-body">
           Over the last two decades, the machine learning community has made amazing progress. Computers can
@@ -108,25 +136,63 @@ const total = chapters.length;
       </div>
     </section>
 
-    <div id="work" class="strata">
-      {chapters.map((c, i) => (
-        <section class={`band stratum s${i}`} data-stratum={c.place} aria-labelledby={`ch${i}`}>
-          <div class="wrap stratum-grid">
-            <p class="stratum-n">{String(total - i).padStart(2, '0')}</p>
-            <h2 id={`ch${i}`} class="stratum-place">{c.place}</h2>
-            <div class="stratum-text">
-              <p class="stratum-line">{c.line}</p>
-              <p class="stratum-body">{c.body}</p>
-              {c.links && (
-                <p class="stratum-links">{c.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
-              )}
-            </div>
-          </div>
-        </section>
-      ))}
-    </div>
+    <section id="work" class="band band-khaki selected" aria-labelledby="work-h">
+      <div class="wrap">
+        <h2 id="work-h" class="section-label">Selected work</h2>
+        <ul class="work-list">
+          {work.map((w) => (
+            <li class="work-item">
+              <a class="work-link" href={w.href}>
+                <span class="work-org">{w.org}</span>
+                <span class="work-title">{w.title}</span>
+                <span class="work-line">{w.line}</span>
+                <span class="work-cta">{w.cta} <span aria-hidden="true">↗</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
-    <section class="band band-slate writing" data-stratum="Writing" aria-labelledby="writing-h">
+    <section class="band band-paper career" aria-labelledby="career-h">
+      <div class="wrap">
+        <div class="career-head">
+          <h2 id="career-h" class="section-label">The path so far</h2>
+          <p class="career-intro">
+            I’ve been lucky. I’ve studied at some amazing places, worked with great people, and created things I’m
+            proud of. Pick a stop to read about it.
+          </p>
+        </div>
+        <div class="path-wrap">
+          <svg class="path-line" aria-hidden="true"><path d="" /></svg>
+          <ol class="path">
+          {stops.map((s, i) => (
+            <li class={`stop${i === current ? ' is-active' : ''}`}>
+              <button
+                type="button"
+                class="stop-btn"
+                id={`stop-${i}`}
+                aria-expanded={i === current ? 'true' : 'false'}
+                aria-controls={`stop-body-${i}`}
+              >
+                <span class="stop-dot" aria-hidden="true"></span>
+                <span class="stop-place">{s.place}</span>
+              </button>
+              <div class="stop-body" id={`stop-body-${i}`} role="region" aria-labelledby={`stop-${i}`}>
+                <p class="stop-line">{s.line}</p>
+                <p class="stop-text">{s.body}</p>
+                {s.links && (
+                  <p class="stop-links">{s.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+                )}
+              </div>
+            </li>
+          ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-slate writing" aria-labelledby="writing-h">
       <div class="wrap">
         <div class="split">
           <h2 id="writing-h" class="band-h">Writing</h2>
@@ -156,35 +222,15 @@ const total = chapters.length;
       </div>
     </section>
 
-    <section id="papers" class="band band-paper papers" data-stratum="Papers" aria-labelledby="papers-h">
+    <section id="papers" class="band band-mist papers" aria-labelledby="papers-h">
       <div class="wrap">
-        <div class="split">
-          <h2 id="papers-h" class="band-h">Papers</h2>
-          <p class="band-intro">{papers.length} papers, {firstYear} to {lastYear}. Each dot is one.</p>
-        </div>
-        <div class="strip" style={`--rows:${tallest}`} aria-hidden="true">
-          {paperYears.map((y) => (
-            <div class="strip-col">
-              <div class="strip-dots">
-                {y.papers.map((p) => (
-                  <a class={`strip-dot g-${p.group.toLowerCase()}`} href={p.href} tabindex="-1">
-                    <span class="tip">{p.title}<em>{p.venue}</em></span>
-                  </a>
-                ))}
-              </div>
-              <span class="strip-year">{y.year % 5 === 0 || y.year === firstYear || y.year === lastYear ? `’${String(y.year).slice(2)}` : ''}</span>
-            </div>
-          ))}
-        </div>
-        <p class="legend" aria-hidden="true">
-          <span><i></i>Conference</span><span><i class="g-journal"></i>Journal</span><span><i class="g-other"></i>Other tracks</span><span><i class="g-thesis"></i>Thesis</span>
-        </p>
+        <h2 id="papers-h" class="section-label">Papers</h2>
         <ol class="paper-list">
           {papers.map((p) => (
             <li class="paper-row">
               <span class="paper-year">{p.year}</span>
               <span>
-                <a class="paper-title" href={p.href}>{p.title}</a>
+                {p.href ? <a class="paper-title" href={p.href}>{p.title}</a> : <span class="paper-title">{p.title}</span>}
                 <span class="paper-meta">
                   {p.venue}
                   {p.authors.length > 1 && <> · with {p.authors.filter((n) => n !== SELF).join(', ')}</>}
@@ -199,12 +245,10 @@ const total = chapters.length;
 
   <Footer />
 
-  <nav class="core" aria-hidden="true"></nav>
-
   <script>
     import { startFit } from '../lib/fit.js';
-    import { startCore } from '../lib/core.js';
+    import { startPath } from '../lib/path.js';
     startFit(document.querySelector('.hero'));
-    startCore(document.querySelector('.core'));
+    startPath(document.querySelector('.path-wrap'));
   </script>
 </Base>
