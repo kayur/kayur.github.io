@@ -1,73 +1,42 @@
 ---
+import Base from './Base.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { formatDate } from '../lib/dates.js';
 
+interface Link { title: string; url: string }
 interface Props {
-  frontmatter: {
-    title: string;
-    date: Date;
-    description: string;
-    readTime: string;
-    image?: string;
-  };
-  prev?: { title: string; slug: string } | null;
-  next?: { title: string; slug: string } | null;
+  frontmatter: { title: string; date: Date; description: string; image?: string };
+  prev?: Link | null;
+  next?: Link | null;
+  pair?: (Link & { label: string }) | null;
 }
 
-const { frontmatter, prev, next } = Astro.props;
-const formattedDate = frontmatter.date.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = frontmatter.image
-  ? new URL(frontmatter.image, Astro.site).href
-  : undefined;
+const { frontmatter, prev, next, pair } = Astro.props;
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{frontmatter.title} — Kayur Patel</title>
+<Base title={`${frontmatter.title} | Kayur Patel`} description={frontmatter.description} image={frontmatter.image} type="article">
+  <Header current="blog" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content={frontmatter.title}>
-    <meta property="og:description" content={frontmatter.description}>
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta property="og:url" content={canonicalURL.href}>
-    <meta property="og:type" content="article">
+  <article class="post">
+    <header class="post-head">
+      <p class="post-crumb"><a href="/blog/">Goals and recaps</a></p>
+      <h1 class="post-h">{frontmatter.title}</h1>
+      <p class="post-date">
+        <time datetime={frontmatter.date.toISOString().slice(0, 10)}>{formatDate(frontmatter.date)}</time>
+        
+      </p>
+      {pair && <p class="post-pair">{pair.label} <a href={pair.url}>{pair.title}</a></p>}
+    </header>
 
-    <link rel="stylesheet" href="/blog/blog.css">
-    <!-- Cloudflare Web Analytics -->
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aef063b1528b4901bd79f57e475da52b"}'></script>
-    <!-- End Cloudflare Web Analytics -->
-  </head>
-  <body>
-    <Header />
-
-    <div id="reader">
-      <nav id="post-nav">
-        <div class="post-nav-link post-nav-prev">
-          {prev && (
-            <a href={`/blog/${prev.slug}/`} title={prev.title}>← {prev.title}</a>
-          )}
-        </div>
-        <div class="post-nav-link post-nav-center">
-          <a href="/blog/all/">All Posts</a>
-        </div>
-        <div class="post-nav-link post-nav-next">
-          {next && (
-            <a href={`/blog/${next.slug}/`} title={next.title}>{next.title} →</a>
-          )}
-        </div>
-      </nav>
-
-      <h1 id="reader-title">{frontmatter.title}</h1>
-      <p id="reader-date">{formattedDate}</p>
-      <div id="reader-body">
-        <slot />
-      </div>
+    <div class="prose">
+      <slot />
     </div>
-  </body>
-</html>
+
+    <nav class="post-next" aria-label="More posts">
+      {prev ? <a class="pn pn-prev" href={prev.url}><span>Older</span>{prev.title}</a> : <span></span>}
+      {next ? <a class="pn pn-next" href={next.url}><span>Newer</span>{next.title}</a> : <span></span>}
+    </nav>
+  </article>
+
+  <Footer />
+</Base>

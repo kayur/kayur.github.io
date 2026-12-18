@@ -1,4 +1,17 @@
-<div id="header">
-  <span class="bold">Kayur Patel</span> |
-  <a href="/index.html">Home</a>
-</div>
+---
+interface Props { current?: 'home' | 'blog' }
+const { current = 'home' } = Astro.props;
+const onHome = current === 'home';
+const Wrap = onHome ? Fragment : 'div';
+const wrapProps = onHome ? {} : { class: 'band band-slate nav-band' };
+---
+<Wrap {...wrapProps}>
+  <header class="nav">
+    <a class="nav-name" href="/" aria-current={onHome ? 'page' : undefined}>Kayur Patel</a>
+    <nav aria-label="Site">
+      <a href={onHome ? '#work' : '/#work'}>Work</a>
+      <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Writing</a>
+      <a href={onHome ? '#papers' : '/#papers'}>Papers</a>
+    </nav>
+  </header>
+</Wrap>
