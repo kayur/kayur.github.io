@@ -8,13 +8,22 @@ import { formatDate } from '../lib/dates.js';
 
 const groups = loadPapers();
 const papers = groups.flatMap((g) => g.papers.map((p) => ({ ...p, group: g.name })))
-  .sort((a, b) => b.year - a.year);
+  .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
 const { posts, ledger } = await loadPosts();
 const latest = posts[0];
-const recentYears = ledger.slice(0, 4);
+const writingYears = [...ledger].sort((a, b) => a.year - b.year);
 
-// Career, newest first. Words are from the bio on the current site.
-const work = [
+// Papers as a strip plot: one column per year, one dot per paper.
+const firstYear = Math.min(...papers.map((p) => p.year));
+const lastYear = Math.max(...papers.map((p) => p.year));
+const paperYears = [];
+for (let y = firstYear; y <= lastYear; y++) {
+  paperYears.push({ year: y, papers: papers.filter((p) => p.year === y) });
+}
+const tallest = Math.max(...paperYears.map((y) => y.papers.length));
+
+// Chapters, newest first. Words are from the bio on the current site.
+const chapters = [
   {
     place: 'Meta Superintelligence Labs',
     line: 'Next-generation AI experiences.',
@@ -28,7 +37,7 @@ const work = [
   {
     place: 'Apple',
     line: 'How machine learning shapes user experience.',
-    body: 'Good models did not lead to great products. I worked with the design studio to understand how machine learning impacts user experience, and built ML-based products and experiences on that understanding.',
+    body: 'Good models did not lead to great products. I worked with the design studio to understand how machine learning impacts user experience, and built products and experiences on that understanding that people love.',
     links: [
       { label: 'WWDC 2019 talk', href: 'https://developer.apple.com/videos/play/wwdc2019/803/' },
       { label: 'Human Interface Guidelines for ML', href: 'https://developer.apple.com/design/human-interface-guidelines/machine-learning' },
@@ -37,19 +46,19 @@ const work = [
   {
     place: 'Google',
     line: 'Started and led Colaboratory.',
-    body: 'Part of Google Research, now Google AI. I helped teach the first large scale machine learning and data science courses at Google, and taught one of the first data science courses at Columbia University.',
+    body: 'Part of Google Research, now Google AI. I watched Google become an AI-first company, helped teach its first large scale machine learning and data science courses, and taught one of the first data science courses at Columbia University.',
     links: [{ label: 'Colab', href: 'https://colab.research.google.com' }],
   },
   {
     place: 'University of Washington',
-    line: 'PhD on why ML tools are hard to use.',
+    line: 'Why machine learning tools are hard to use.',
     body: 'I studied machine learning engineers, understood their workflows, and built tools to make their jobs easier. The underlying findings are still relevant a decade later.',
     links: [{ label: 'Thesis (PDF)', href: '/papers/thesis.pdf' }],
   },
   {
     place: 'Stanford',
-    line: 'Masters in machine learning.',
-    body: 'I was in the room when Stanford decided to build a car for the DARPA Grand Challenge, and moonlit in Jeremy Bailenson’s virtual reality lab.',
+    line: 'A masters focused on machine learning.',
+    body: 'I was in the room when Stanford decided to build a car for the DARPA Grand Challenge, and moonlit in Jeremy Bailenson’s virtual reality lab studying how people learn physical skills.',
     links: [
       { label: 'First Stanford paper on self driving cars', href: '/papers/icac2005.pdf' },
       { label: 'Learning physical skills in VR', href: '/papers/presence2006.pdf' },
@@ -58,38 +67,38 @@ const work = [
   {
     place: 'Carnegie Mellon',
     line: 'Computer science, machine learning, and design.',
-    body: 'A research team there built speech systems on wearable computers with head mounted displays. It set the groundwork for everything since.',
+    body: 'I worked with a research team that built speech systems on wearable computers with head mounted displays. These experiences set the groundwork for everything since.',
     links: [{ label: 'Video', href: '/videos/symphony.m4v' }],
   },
 ];
+const total = chapters.length;
 ---
 <Base
   title="Kayur Patel"
   description="Kayur Patel works across design, engineering, and product to make machine learning more useful and easier to use."
 >
-  <Header current="home" />
+  <div class="band band-slate hero" data-stratum="Top">
+    <Header current="home" />
+    <canvas class="fit" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <p class="eyebrow">Kayur Patel</p>
+      <h1 class="hero-line">I make machine learning more useful and easier to use.</h1>
+      <p class="hero-now">
+        Now at Meta Superintelligence Labs. Before that, Malleable, Apple, and
+        <a href="https://colab.research.google.com">Colaboratory</a> at Google.
+      </p>
+    </div>
+    <div class="fit-controls">
+      <p class="fit-caption">A Gaussian process, fit live. Click to add a point, drag one to move it.</p>
+      <button type="button" class="fit-btn" data-act="reset">Reset</button>
+    </div>
+  </div>
 
   <main>
-    <section class="hero">
-      <h1 class="hero-line">
-        I work across design, engineering, and product to make machine learning more useful and easier to use.
-      </h1>
-      <p class="hero-now">
-        Now at Meta Superintelligence Labs. Before that I co-founded Malleable, worked on machine learning
-        experiences at Apple, and started <a href="https://colab.research.google.com">Colaboratory</a> at Google.
-      </p>
-    </section>
-
-    <figure class="photo">
-      <img src="/images/me.crop.1000px.jpg" width="1000" height="309" alt="Kayur Patel, in a flat cap and glasses, on the deck of a ship.">
-    </figure>
-
-    <section class="question" aria-labelledby="q">
-      <div class="question-inner">
-        <h2 id="q" class="question-big">
-          So why aren’t there more products that use machine learning?
-        </h2>
-        <p>
+    <section class="band band-blue question" data-stratum="Question" aria-labelledby="q">
+      <div class="wrap">
+        <h2 id="q" class="question-big">So why aren’t there more products that use machine learning?</h2>
+        <p class="question-body">
           Over the last two decades, the machine learning community has made amazing progress. Computers can
           recognize speech, diagnose cancer, and drive cars. Why do we need machine learning PhDs to train successful
           models? Why is building software powered by machine learning so hard? I think about these questions, search
@@ -99,88 +108,103 @@ const work = [
       </div>
     </section>
 
-    <section id="work" class="work" aria-labelledby="work-h">
-      <h2 id="work-h" class="section-h">Work</h2>
-      <ol class="work-list">
-        {work.map((w) => (
-          <li class="work-row">
-            <h3 class="work-place">{w.place}</h3>
-            <div class="work-text">
-              <p class="work-line">{w.line}</p>
-              <p class="work-body">{w.body}</p>
-              {w.links && (
-                <p class="work-links">
-                  {w.links.map((l) => <a href={l.href}>{l.label}</a>)}
-                </p>
+    <div id="work" class="strata">
+      {chapters.map((c, i) => (
+        <section class={`band stratum s${i}`} data-stratum={c.place} aria-labelledby={`ch${i}`}>
+          <div class="wrap stratum-grid">
+            <p class="stratum-n">{String(total - i).padStart(2, '0')}</p>
+            <h2 id={`ch${i}`} class="stratum-place">{c.place}</h2>
+            <div class="stratum-text">
+              <p class="stratum-line">{c.line}</p>
+              <p class="stratum-body">{c.body}</p>
+              {c.links && (
+                <p class="stratum-links">{c.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
               )}
             </div>
-          </li>
-        ))}
-      </ol>
-    </section>
+          </div>
+        </section>
+      ))}
+    </div>
 
-    <section class="writing" aria-labelledby="writing-h">
-      <div class="writing-head">
-        <h2 id="writing-h" class="section-h">Writing</h2>
-        <p class="writing-intro">
-          Since 2018 I’ve written down goals at the start of each year and checked them at the end.
-          Family, fitness, work, and whatever else is going on.
-        </p>
-      </div>
-      <ul class="years">
-        {recentYears.map((y) => (
-          <li class="year">
-            <span class="year-n">{y.year}</span>
-            {y.goals ? <a class="year-link" href={y.goals.url}>Goals</a> : <span class="year-link is-empty">Goals</span>}
-            {y.recap ? <a class="year-link" href={y.recap.url}>Recap</a> : <span class="year-link is-empty">Recap, December</span>}
-          </li>
-        ))}
-      </ul>
-      <p class="writing-more">
-        Latest: <a href={latest.url}>{latest.post.data.title}</a>, {formatDate(latest.post.data.date)}.
-        <a href="/blog/">Every year back to 2018</a>
-      </p>
-    </section>
-
-    <section id="papers" class="papers" aria-labelledby="papers-h">
-      <h2 id="papers-h" class="section-h">Papers</h2>
-      <ol class="paper-list">
-        {papers.slice(0, 8).map((p) => (
-          <li class="paper-row">
-            <span class="paper-year">{p.year}</span>
-            <div>
-              <a class="paper-title" href={p.href}>{p.title}</a>
-              <p class="paper-meta">
-                <span class="paper-venue">{p.venue}</span>
-                {p.authors.map((name, i) => (
-                  <>{i > 0 ? ', ' : ' · '}{name === SELF ? <strong>{name}</strong> : name}</>
-                ))}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <details class="more-papers">
-        <summary>{papers.length - 8} earlier papers</summary>
-        <ol class="paper-list">
-          {papers.slice(8).map((p) => (
-          <li class="paper-row">
-            <span class="paper-year">{p.year}</span>
-            <div>
-              <a class="paper-title" href={p.href}>{p.title}</a>
-              <p class="paper-meta">
-                <span class="paper-venue">{p.venue}</span>
-                {p.authors.map((name, i) => (
-                  <>{i > 0 ? ', ' : ' · '}{name === SELF ? <strong>{name}</strong> : name}</>
-                ))}
-              </p>
-            </div>
-          </li>
+    <section class="band band-slate writing" data-stratum="Writing" aria-labelledby="writing-h">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="writing-h" class="band-h">Writing</h2>
+          <p class="band-intro">
+            Since 2018 I’ve written down goals at the start of each year and checked them at the end.
+          </p>
+        </div>
+        <ol class="yearstrip">
+          {writingYears.map((y) => (
+            <li class="ys-year">
+              <span class="ys-marks">
+                {y.goals
+                  ? <a class="ys-mark" href={y.goals.url} title={y.goals.post.data.title}><span class="dot"></span>Goals</a>
+                  : <span class="ys-mark is-empty"><span class="dot"></span>Goals</span>}
+                {y.recap
+                  ? <a class="ys-mark" href={y.recap.url} title={y.recap.post.data.title}><span class="dot"></span>Recap</a>
+                  : <span class="ys-mark is-empty"><span class="dot"></span>Recap</span>}
+              </span>
+              <span class="ys-n">{y.year}</span>
+            </li>
           ))}
         </ol>
-      </details>
+        <p class="writing-more">
+          Latest: <a href={latest.url}>{latest.post.data.title}</a>, {formatDate(latest.post.data.date)}.
+          <a href="/blog/">Every year, side by side</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="papers" class="band band-paper papers" data-stratum="Papers" aria-labelledby="papers-h">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="papers-h" class="band-h">Papers</h2>
+          <p class="band-intro">{papers.length} papers, {firstYear} to {lastYear}. Each dot is one.</p>
+        </div>
+        <div class="strip" style={`--rows:${tallest}`} aria-hidden="true">
+          {paperYears.map((y) => (
+            <div class="strip-col">
+              <div class="strip-dots">
+                {y.papers.map((p) => (
+                  <a class={`strip-dot g-${p.group.toLowerCase()}`} href={p.href} tabindex="-1">
+                    <span class="tip">{p.title}<em>{p.venue}</em></span>
+                  </a>
+                ))}
+              </div>
+              <span class="strip-year">{y.year % 5 === 0 || y.year === firstYear || y.year === lastYear ? `’${String(y.year).slice(2)}` : ''}</span>
+            </div>
+          ))}
+        </div>
+        <p class="legend" aria-hidden="true">
+          <span><i></i>Conference</span><span><i class="g-journal"></i>Journal</span><span><i class="g-other"></i>Other tracks</span><span><i class="g-thesis"></i>Thesis</span>
+        </p>
+        <ol class="paper-list">
+          {papers.map((p) => (
+            <li class="paper-row">
+              <span class="paper-year">{p.year}</span>
+              <span>
+                <a class="paper-title" href={p.href}>{p.title}</a>
+                <span class="paper-meta">
+                  {p.venue}
+                  {p.authors.length > 1 && <> · with {p.authors.filter((n) => n !== SELF).join(', ')}</>}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   </main>
 
   <Footer />
+
+  <nav class="core" aria-hidden="true"></nav>
+
+  <script>
+    import { startFit } from '../lib/fit.js';
+    import { startCore } from '../lib/core.js';
+    startFit(document.querySelector('.hero'));
+    startCore(document.querySelector('.core'));
+  </script>
 </Base>
