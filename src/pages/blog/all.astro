@@ -1,39 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
+import Head from '../../components/Head.astro';
 import Header from '../../components/Header.astro';
+import { getPosts, hasYearInTitle, longDate, shortTitle, urlOf } from '../../lib/posts';
 
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const { years, strays } = await getPosts();
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kayur Patel — Blog</title>
-    <link rel="stylesheet" href="/blog/blog.css">
-    <!-- Cloudflare Web Analytics -->
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aef063b1528b4901bd79f57e475da52b"}'></script>
-    <!-- End Cloudflare Web Analytics -->
+    <Head title="All posts | Kayur Patel" description="Yearly goals and recaps by Kayur Patel." />
   </head>
   <body>
     <Header />
-
-    <div id="posts">
-      {posts.map((post) => {
-        const date = post.data.date.toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        });
-        return (
-          <a href={`/blog/${post.id.replace(/\.md$/, '')}/`} class="post-item">
-            <p class="post-title">{post.data.title}</p>
-            <p class="post-meta">{date}</p>
-            <p class="post-summary">{post.data.description}</p>
-          </a>
-        );
-      })}
-    </div>
+    <main class="col post">
+      <h1>Blog</h1>
+      <p>I try to set goals for each year and then recap how it went. Sometimes the goals are late.</p>
+      <ol class="years dated">
+        {years.map(({ year, goals, recap }) => (
+          <li><span class="y">{year}</span>{[goals, recap].map((post, i) => (
+            <span class={i ? 'r' : 'g'}>{post
+              ? <><a href={urlOf(post)}>{hasYearInTitle(post) && <span class="vh">{year}{' '}</span>}{shortTitle(post)}</a><small>{longDate(post.data.date)}</small></>
+              : <span class="soft">not yet</span>}</span>
+          ))}</li>
+        ))}
+      </ol>
+      {strays.length > 0 && <p class="all">And one stray:{strays.map((post) => <>{' '}<a href={urlOf(post)}>{post.data.title}</a> <span class="soft">{longDate(post.data.date)}</span></>)}</p>}
+    </main>
+    <footer></footer>
   </body>
 </html>

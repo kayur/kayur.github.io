@@ -1,20 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
+// "Blog" means the most recent post. The newest date wins, so a new Markdown file moves this by itself.
+// The full list is at /blog/all/.
+import { getPosts, urlOf } from '../../lib/posts';
 
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const latestSlug = posts[0].id.replace(/\.md$/, '');
-const latestUrl = `/blog/${latestSlug}/`;
+const latest = urlOf((await getPosts()).posts[0]);
 ---
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <meta http-equiv="refresh" content={`0;url=${latestUrl}`}>
-    <link rel="canonical" href={latestUrl}>
-    <title>Redirecting…</title>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content={`0;url=${latest}`}>
+    <link rel="canonical" href={new URL(latest, Astro.site).href}>
+    <link rel="icon" href="data:,">
+    <title>Blog | Kayur Patel</title>
   </head>
   <body>
-    <a href={latestUrl}>Go to latest post</a>
+    <a href={latest}>Latest post</a>
   </body>
 </html>

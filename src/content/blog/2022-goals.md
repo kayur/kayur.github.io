@@ -8,10 +8,10 @@ tags:
   - Goals
 ---
 
-![I live with these two anti-vaxxers / anti-maskers. I’ve tried talking to them, but they won’t listen to reason.](/blog/images/2022-goals/1.jpeg)
+![Two kids on a rug. The older child is reading to the younger child.](/blog/images/2022-goals/1.jpeg)
 *I live with these two anti-vaxxers / anti-maskers. I’ve tried talking to them, but they won’t listen to reason.*
 
-[Last year was rough](https://kayur.medium.com/2021-recap-6a6a7005f62a), and some of that spilled into 2022.
+[Last year was rough](/blog/2021-recap/), and some of that spilled into 2022.
 
 We caught COVID at the beginning of the year, at the peak of the Omicron wave. We’re fine. Nobody got super sick. Nobody is in the hospital. But managing two toddlers while working was hard.
 
@@ -19,7 +19,9 @@ An underreported side-effect of COVID is delayed blog posts. Without further del
 
 ## Physical
 
-- **4 hours of circus every week for at least 8 weeks.** I took my first trapeze class a decade ago. Soon after circus became a key part of my life. At my peak I practiced over 10 hours a week. Increased work responsibilities and injuries meant that I’d all but stopped by 2019.  Over the holidays, a friend convinced me to take a silks class. I realized I still love circus. But now I’m older, weaker, and less flexible. I’ll hopefully get stronger by going regularly.
+- **4 hours of circus every week for at least 8 weeks.** I took my first trapeze class a decade ago. Soon after circus became a key part of my life. At my peak I practiced over 10 hours a week. Increased work responsibilities and injuries meant that I’d all but stopped by 2019.
+
+  Over the holidays, a friend convinced me to take a silks class. I realized I still love circus. But now I’m older, weaker, and less flexible. I’ll hopefully get stronger by going regularly.
 - **Address recurring knee and shoulder pain:** I developed [sciatic pain](https://www.webmd.com/pain-management/guide/piriformis-syndrome-causes-symptoms-treatments#:~:text=Piriformis%20syndrome%20is%20an%20uncommon,top%20of%20the%20hip%20joint.) last year, and started physical therapy a few months later. It worked. It made me realize that maybe I don’t have to live with chronic knee and shoulder pain. Physical therapy also showed me that I have structural weaknesses that I need work on to prevent further injury. My goal is to go to physical therapy for my knee and progress to my shoulder once I have a handle on my lower body.
 - **Log food for 6m.** Part of getting in shape is diet, and building a good diet requires awareness. When I log my food, I’m more aware. I have better portion control, and I eat better food.
 ## Personal
@@ -39,4 +41,3 @@ An underreported side-effect of COVID is delayed blog posts. Without further del
 
 
 ![Two notebooks on a table. One is titled Simple Observations, the other is a sketch book.](/blog/images/2022-goals/2.jpeg)
-*Two notebooks on a table. One is titled Simple Observations, the other is a sketch book.*
