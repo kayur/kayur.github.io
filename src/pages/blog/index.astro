@@ -1,21 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import { formatDate, slugOf } from '../../lib/dates.js';
+// "Blog" means the most recent post. The newest date wins, so a new Markdown file moves this by itself.
+// The full list is at /blog/all/.
+import { getPosts, urlOf } from '../../lib/posts';
 
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latest = urlOf((await getPosts()).posts[0]);
 ---
-<Base title="Blog | Kayur Patel" description="Yearly goals, recaps, and notes from Kayur Patel.">
-  <Header current="blog" />
-  <main id="posts">
-    {posts.map((post) => (
-      <a href={`/blog/${slugOf(post)}/`} class="post-item">
-        <h2 class="post-title">{post.data.title}</h2>
-        <p class="post-meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time> · {post.data.readTime}</p>
-        <p class="post-summary">{post.data.description}</p>
-      </a>
-    ))}
-  </main>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content={`0;url=${latest}`}>
+    <link rel="canonical" href={new URL(latest, Astro.site).href}>
+    <link rel="icon" href="data:,">
+    <title>Blog | Kayur Patel</title>
+  </head>
+  <body>
+    <a href={latest}>Latest post</a>
+  </body>
+</html>

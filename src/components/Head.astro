@@ -1,0 +1,20 @@
+---
+interface Props { title: string; description: string; image?: string; type?: string }
+const { title, description, image, type = 'website' } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<link rel="icon" href="data:,">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{image && <meta property="og:image" content={new URL(image, Astro.site).href}>}
+<meta property="og:url" content={url}>
+<meta property="og:type" content={type}>
+<link rel="stylesheet" href="/site.css">
+<!-- Cloudflare Web Analytics -->
+<script is:inline defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aef063b1528b4901bd79f57e475da52b"}'></script>
+<!-- End Cloudflare Web Analytics -->

@@ -1,9 +1,4 @@
 ---
-interface Props { current?: 'home' | 'blog' }
-const { current = 'home' } = Astro.props;
+// Inner pages only need a way home. It sits just above the title, quieter than it.
 ---
-<header id="contact">
-  <a class="bold" href="/" aria-current={current === 'home' ? 'page' : undefined}>Kayur Patel</a>
-  <span aria-hidden="true">|</span>
-  <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
-</header>
+<header class="col back"><a href="/"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M5.5 1 1.5 5l4 4M1.5 5H12"/></svg>Home</a></header>

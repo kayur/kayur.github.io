@@ -1,13 +1,31 @@
 ---
-// Old URL for the post list. The list now lives at /blog/.
+import Head from '../../components/Head.astro';
+import Header from '../../components/Header.astro';
+import { getPosts, hasYearInTitle, longDate, shortTitle, urlOf } from '../../lib/posts';
+
+const { years, strays } = await getPosts();
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="refresh" content="0;url=/blog/">
-    <link rel="canonical" href="/blog/">
-    <title>Blog | Kayur Patel</title>
+    <Head title="All posts | Kayur Patel" description="Yearly goals and recaps by Kayur Patel." />
   </head>
-  <body><a href="/blog/">All posts</a></body>
+  <body>
+    <Header />
+    <main class="col post">
+      <h1>Blog</h1>
+      <p>I try to set goals for each year and then recap how it went. Sometimes the goals are late.</p>
+      <ol class="years dated">
+        {years.map(({ year, goals, recap }) => (
+          <li><span class="y">{year}</span>{[goals, recap].map((post, i) => (
+            <span class={i ? 'r' : 'g'}>{post
+              ? <><a href={urlOf(post)}>{hasYearInTitle(post) && <span class="vh">{year}{' '}</span>}{shortTitle(post)}</a><small>{longDate(post.data.date)}</small></>
+              : <span class="soft">not yet</span>}</span>
+          ))}</li>
+        ))}
+      </ol>
+      {strays.length > 0 && <p class="all">And one stray:{strays.map((post) => <>{' '}<a href={urlOf(post)}>{post.data.title}</a> <span class="soft">{longDate(post.data.date)}</span></>)}</p>}
+    </main>
+    <footer></footer>
+  </body>
 </html>

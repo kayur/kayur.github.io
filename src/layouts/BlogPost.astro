@@ -1,57 +1,29 @@
 ---
-import Base from './Base.astro';
+import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
-import { formatDate } from '../lib/dates.js';
+import { longDate, urlOf, type Post } from '../lib/posts';
 
-interface Props {
-  frontmatter: {
-    title: string;
-    date: Date;
-    description: string;
-    readTime: string;
-    image?: string;
-  };
-  prev?: { title: string; slug: string } | null;
-  next?: { title: string; slug: string } | null;
-}
+interface Props { post: Post; older?: Post; newer?: Post; goals?: Post; recap?: Post }
 
-const { frontmatter, prev, next } = Astro.props;
+const { post, older, newer, goals, recap } = Astro.props;
+const { title, date, description, image } = post.data;
 ---
-<Base
-  title={`${frontmatter.title} | Kayur Patel`}
-  description={frontmatter.description}
-  image={frontmatter.image}
-  type="article"
->
-  <Header current="blog" />
-
-  <article id="reader">
-    <nav class="post-nav post-nav-top" aria-label="Posts">
-      <div class="post-nav-link post-nav-prev">
-        {prev && <a href={`/blog/${prev.slug}/`} title={prev.title}>← {prev.title}</a>}
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={`${title} | Kayur Patel`} description={description} image={image} type="article" />
+  </head>
+  <body>
+    <Header />
+    <main class="col post">
+      <h1>{title}</h1>
+      <p class="soft"><time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time>{goals && <>. The goals: <a href={urlOf(goals)}>{goals.data.title}</a></>}{recap && <>. How it went: <a href={urlOf(recap)}>{recap.data.title}</a></>}</p>
+      <div class="prose">
+        <slot />
       </div>
-      <div class="post-nav-link post-nav-center"><a href="/blog/">All posts</a></div>
-      <div class="post-nav-link post-nav-next">
-        {next && <a href={`/blog/${next.slug}/`} title={next.title}>{next.title} →</a>}
-      </div>
-    </nav>
-
-    <h1 id="reader-title">{frontmatter.title}</h1>
-    <p id="reader-date">
-      <time datetime={frontmatter.date.toISOString().slice(0, 10)}>{formatDate(frontmatter.date)}</time> · {frontmatter.readTime}
-    </p>
-    <div id="reader-body">
-      <slot />
-    </div>
-
-    <nav class="post-nav post-nav-bottom" aria-label="More posts">
-      <div class="post-nav-link post-nav-prev">
-        {prev && <a href={`/blog/${prev.slug}/`} title={prev.title}>← {prev.title}</a>}
-      </div>
-      <div class="post-nav-link post-nav-center"><a href="/blog/">All posts</a></div>
-      <div class="post-nav-link post-nav-next">
-        {next && <a href={`/blog/${next.slug}/`} title={next.title}>{next.title} →</a>}
-      </div>
-    </nav>
-  </article>
-</Base>
+      <nav class="turn" aria-label="More posts">{older && <a href={urlOf(older)}><small>Older</small>{older.data.title}</a>}{newer && <a href={urlOf(newer)}><small>Newer</small>{newer.data.title}</a>}</nav>
+      <p class="all"><a href="/blog/all/">All posts</a></p>
+    </main>
+    <footer></footer>
+  </body>
+</html>

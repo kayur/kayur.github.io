@@ -8,7 +8,7 @@ tags:
   - Recap
 ---
 
-![My dad, Pravin, and my nephew were all born on the 12th of their respective months.](/blog/images/2021-recap/1.jpeg)
+![Picture of my family in North Carolina for my father’s 73rd birthday. Picture contains my family, my sister’s family, and my parents. We’re all sitting on a couch. It’s slightly chaotic because babies are hard to control.](/blog/images/2021-recap/1.jpeg)
 *My dad, Pravin, and my nephew were all born on the 12th of their respective months.*
 
 I moved into my childhood home and spent four months watching my dad die. Losing a parent is a (mostly) universal human experience. Other folks have been through this. There is advice and wisdom to draw upon. And yet, when the time comes, you are radically unprepared.
@@ -31,10 +31,12 @@ It’s been a year.
 - **Take a long vacation.** I didn’t get the vacation I had envisioned. Family took precedence, and COVID got in the way. I did take a small vacation and a few weeks off at home. I still need a real break.
 
 
-![Journals can take quite a beating over a year.](/blog/images/2021-recap/2.jpeg)
+![Weathered 2021 journal on the left. New 2022 journal on the right.](/blog/images/2021-recap/2.jpeg)
 *Journals can take quite a beating over a year.*
 
-- **Atomic Habits journal (6m).** The [Atomic Habits journal](https://jamesclear.com/habit-journal) has dedicated space for one-sentence journaling and habit tracking. I stopped tracking habits after two months. I couldn’t keep up. One-sentence journaling worked. In fact, I maintained two journals — the Atomic Habits journal and this [three-year couple’s journal](https://www.amazon.com/Our-Day-3-Year-Journal-People/dp/0770436684/ref=asc_df_0770436684/?tag=hyprod-20&linkCode=df0&hvadid=312104274912&hvpos=&hvnetw=g&hvrand=12430643052479634226&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9033307&hvtargid=pla-434676432129&psc=1) (my wife bought it for our anniversary). Limited space reduces my writing anxiety and makes reflection tractable. It worked so well, I just bought another Atomic Habits journal for 2022.
+- **Atomic Habits journal (6m).** The [Atomic Habits journal](https://jamesclear.com/habit-journal) has dedicated space for one-sentence journaling and habit tracking. I stopped tracking habits after two months. I couldn’t keep up.
+
+  One-sentence journaling worked. In fact, I maintained two journals — the Atomic Habits journal and this [three-year couple’s journal](https://www.amazon.com/Our-Day-3-Year-Journal-People/dp/0770436684/ref=asc_df_0770436684/?tag=hyprod-20&linkCode=df0&hvadid=312104274912&hvpos=&hvnetw=g&hvrand=12430643052479634226&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9033307&hvtargid=pla-434676432129&psc=1) (my wife bought it for our anniversary). Limited space reduces my writing anxiety and makes reflection tractable. It worked so well, I just bought another Atomic Habits journal for 2022.
 - **Continue bullet journal task tracking and migration (9m).** I modified the original bullet journal system to meet my needs, but the basic algorithm of rapid logging and migrating tasks is the same. It works for me, and I’ll continue in 2022.
 - **Design my life.** Roughly based on the [talk](https://www.youtube.com/watch?v=SemHh0n19LA), I did some reflection and made changes at work to align my interests with my day to day. But because of the chaos of 2021, the changes haven’t fully gone into effect. I hope to settle into a better day-to-day to see the changes through.
 
