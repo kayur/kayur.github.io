@@ -21,6 +21,27 @@ const { years } = await getPosts();
   html.carousel-ready .entry > .stop::after { display: none; }
 }
 </style>
+<style is:inline>
+/* The path: small circles, and stops that move both ways (public/path.js) */
+.bends { position: absolute; left: 0; top: 0; width: 100%; height: 164px; pointer-events: none; }
+.bend { --h: 36px; position: absolute; width: var(--h); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--h) / -2); pointer-events: auto; touch-action: none; cursor: grab; border-radius: 50%; }
+.bend:active { cursor: grabbing; }
+.bend::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px; border: 2px solid var(--soft); border-radius: 50%; background: #fff; box-sizing: border-box; }
+.bend:hover::after { border-color: var(--ink); }
+.bend.on::after { background: var(--ink); border-color: var(--ink); }
+.bend:focus-visible { outline: none; }
+.bend:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; }
+.nm span { text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff, 1px 0 2px #fff, -1px 0 2px #fff; }
+@media (max-width: 560px) { .bends { height: 156px; } .bend { --h: 28px; } }
+@media print { .bends { display: none; } }
+/* Stops can now sit above one another, so only the icon and its label take a press, not the whole column. */
+.curve a { pointer-events: none; }
+.curve .knob, .curve .nm span { pointer-events: auto; }
+.curve .knob, .curve .knob svg { touch-action: none; }
+.curve .knob::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.knob.held svg { opacity: 1; }
+.curve .knob { border-radius: 50%; }
+</style>
 </head>
 <body>
 <main class="col top" id="top">
@@ -107,45 +128,16 @@ const { years } = await getPosts();
 </section>
 </main>
 <footer class="col"><p class="social"><a href="https://www.linkedin.com/in/kayur/">LinkedIn</a> <a href="https://x.com/kayur">X</a> <a href="https://www.threads.net/@kayursees">Threads</a></p></footer>
+<script is:inline src="/path.js"></script>
 <script is:inline>
 (function () {
-// The small live regression from Option F's top bar, kept as pure functions.
-// The build uses it for the first paint; the page uses it when a point moves.
-function fit(points, n = 160) {
-  const S = 0.3, L2 = 2 * 0.085 * 0.085, NOISE = 0.0006, PRIOR = 0.55;
-  const k = (a, b) => S * S * Math.exp(-((a - b) ** 2) / L2);
-  const m = points.length, L = [];
-  for (let i = 0; i < m; i++) {
-    L.push(new Array(m).fill(0));
-    for (let j = 0; j <= i; j++) {
-      let s = k(points[i][0], points[j][0]) + (i === j ? NOISE : 0);
-      for (let q = 0; q < j; q++) s -= L[i][q] * L[j][q];
-      L[i][j] = i === j ? Math.sqrt(Math.max(s, 1e-12)) : s / L[j][j];
-    }
-  }
-  const fwd = (b) => { const x = []; for (let i = 0; i < m; i++) { let s = b[i]; for (let q = 0; q < i; q++) s -= L[i][q] * x[q]; x[i] = s / L[i][i]; } return x; };
-  const y = fwd(points.map((p) => p[1] - PRIOR)), out = [];
-  for (let g = 0; g < n; g++) {
-    const x = g / (n - 1), v = fwd(points.map((p) => k(x, p[0])));
-    let mean = PRIOR, vv = 0;
-    for (let i = 0; i < m; i++) { mean += v[i] * y[i]; vv += v[i] * v[i]; }
-    out.push([x, mean, Math.sqrt(Math.max(S * S - vv, 0))]);
-  }
-  return out;
-}
-function shapes(points, w, top, bottom) {
-  const px = (x) => (x * w).toFixed(1), py = (v) => (bottom - v * (bottom - top)).toFixed(1), f = fit(points);
-  const band = (s) => 'M' + f.map(([x, m, d]) => `${px(x)} ${py(m + s * d)}`).join('L') + 'L' + [...f].reverse().map(([x, m, d]) => `${px(x)} ${py(m - s * d)}`).join('L') + 'Z';
-  return { wide: band(2), near: band(1), line: 'M' + f.map(([x, m]) => `${px(x)} ${py(m)}`).join('L'), dots: points.map(([x, v]) => [px(x), py(v)]) };
-}
-
-var YS = [0.5,0.82,0.4,0.76,0.38,0.72,0.34], XS = {"d":[0.8,0.695,0.59,0.485,0.38,0.275,0.17],"p":[0.866,0.744,0.622,0.5,0.378,0.256,0.134],"s":[0.86,0.742,0.624,0.506,0.388,0.27,0.152]};
+var XS = {"d":[0.8,0.695,0.59,0.485,0.38,0.275,0.17],"p":[0.866,0.744,0.622,0.5,0.378,0.256,0.134],"s":[0.86,0.742,0.624,0.506,0.388,0.27,0.152]};
 // The page works without this: every entry shows, and the stops are #links.
 var root = document.documentElement, $ = function (s) { return document.querySelector(s); };
 function calm() { return root.dataset.motion === 'off' || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 var tabs = [].slice.call(document.querySelectorAll('.curve a')), entry = $('.entry'), stops = [].slice.call(entry.children);
 var ids = stops.map(function (s) { return s.id; }), now = -1;
-var ov = $('.ov'), thumb = $('.rail i'), step = $('.step'), earlier = $('.earlier'), later = $('.later'), undo = $('.undo'), said = $('.said');
+var ov = $('.ov'), thumb = $('.rail i'), step = $('.step'), earlier = $('.earlier'), later = $('.later'), said = $('.said');
 
 $('.in').setAttribute('role', 'tablist');
 $('.in').setAttribute('aria-label', 'Career. Earlier is left, later is right.');
@@ -186,7 +178,6 @@ $('.curve').addEventListener('click', function (e) {
   var a = e.target.closest('a');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
-  if (moved) return; // the end of a drag, not a press
   go(tabs.indexOf(a));
 });
 $('.curve').addEventListener('keydown', function (e) {
@@ -211,32 +202,8 @@ entry.addEventListener('touchend', function (e) {
 }, { passive: true });
 entry.addEventListener('touchcancel', function () { sx = null; }, { passive: true });
 
-// Dragging a stop up or down bends the line. It is only for fun.
-var ys = YS.slice(), drag = -1, from = 0, moved = false, box;
-function draw() {
-  Object.keys(XS).forEach(function (k) {
-    var s = shapes(XS[k].map(function (x, i) { return [x, ys[i]]; }), 1000, 46, 120), g = $('.ln.' + k);
-    ['wide', 'near', 'line'].forEach(function (n) { g.querySelector('.' + n).setAttribute('d', s[n]); });
-  });
-  tabs.forEach(function (t, i) { t.querySelector('.pt').style.top = ((120 - ys[i] * 74) / 164 * 100).toFixed(2) + '%'; });
-  undo.hidden = ys.every(function (y, i) { return y === YS[i]; });
-}
-$('.curve').addEventListener('pointerdown', function (e) {
-  moved = false;
-  var a = e.target.closest('.knob') && e.target.closest('a');
-  if (!a || e.button) return;
-  drag = tabs.indexOf(a); from = e.clientY; box = $('.in').getBoundingClientRect();
-});
-window.addEventListener('pointermove', function (e) {
-  if (drag < 0 || (!moved && Math.abs(e.clientY - from) < 6)) return;
-  moved = true;
-  ys[drag] = Math.min(1.1, Math.max(-0.1, (120 - (e.clientY - $('.in').getBoundingClientRect().top) / box.height * 164) / 74));
-  draw();
-});
-function up() { drag = -1; setTimeout(function () { moved = false; }, 0); }
-window.addEventListener('pointerup', up);
-window.addEventListener('pointercancel', up);
-undo.addEventListener('click', function () { ys = YS.slice(); draw(); tabs[now].focus({ preventScroll: true }); });
+// Dragging stops and circles bends the line. It is only for fun.
+if (window.PathPlay) PathPlay.init({ XS: XS });
 
 var width = window.innerWidth;
 window.addEventListener('resize', function () { if (window.innerWidth === width) return; width = window.innerWidth; centre(true); rail(); });
@@ -246,8 +213,8 @@ rail();
 })();
 </script>
 <style is:inline>@media (min-width:0px){.carousel-ready .step{display:none!important}.carousel-ready .entry{position:relative;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .2s ease}.carousel-ready .entry::-webkit-scrollbar{display:none}.carousel-ready .entry>.stop{display:block!important;flex:0 0 86%;box-sizing:border-box;scroll-snap-align:start;margin:0;padding:12px;border:1px solid #e4e1da;border-radius:0;background:#fff;box-shadow:5px 5px 0 var(--khaki)}.carousel-ready .entry>.stop:last-child{margin-right:14%}.carousel-ready .entry{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 88%,transparent 100%)}.carousel-ready .entry>.stop:not(.is-current){height:calc(100% - 16px);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}}</style>
-<script is:inline>(function(){var mq=matchMedia('(min-width:0px)'),calm=matchMedia('(prefers-reduced-motion: reduce)'),entry=document.querySelector('.entry'),cards=Array.from(entry.children),tabs=Array.from(document.querySelectorAll('.curve a')),timer,touching=false,goal=-1;entry.tabIndex=-1;function selected(){return Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true'))}function align(i,behavior){if(!mq.matches)return;cards.forEach((card,n)=>{card.classList.toggle('is-current',n===i);card.inert=n!==i});entry.style.height=(cards[i].offsetHeight+16)+'px';var left=cards[i].offsetLeft-cards[0].offsetLeft;goal=behavior==='smooth'&&Math.abs(entry.scrollLeft-left)>1?i:-1;entry.scrollTo({left:left,behavior:behavior})}function apply(){document.documentElement.classList.toggle('carousel-ready',mq.matches);if(mq.matches){requestAnimationFrame(()=>align(selected(),'auto'))}else{entry.style.height=''}}tabs.forEach((tab,i)=>new MutationObserver(()=>{if(tab.getAttribute('aria-selected')==='true')requestAnimationFrame(()=>align(i,calm.matches?'auto':'smooth'))}).observe(tab,{attributes:true,attributeFilter:['aria-selected']}));function settle(){if(!mq.matches)return;clearTimeout(timer);if(touching)return;timer=setTimeout(()=>{if(goal>=0){align(goal,'auto');return}var pos=entry.scrollLeft,base=cards[0].offsetLeft,i=0;cards.forEach((c,k)=>{if(Math.abs(c.offsetLeft-base-pos)<Math.abs(cards[i].offsetLeft-base-pos))i=k});if(i!==selected())tabs[i].click();else align(i,'auto')},140)}entry.addEventListener('scroll',settle,{passive:true});entry.addEventListener('touchstart',()=>{touching=true;goal=-1;clearTimeout(timer)},{passive:true});entry.addEventListener('wheel',()=>{goal=-1},{passive:true});['touchend','touchcancel'].forEach(n=>entry.addEventListener(n,e=>{touching=e.touches.length>0;settle()},{passive:true}));window.addEventListener('beforeprint',()=>cards.forEach(c=>{c.inert=false}));window.addEventListener('afterprint',()=>cards.forEach((c,n)=>{c.inert=n!==selected()}));mq.addEventListener('change',apply);window.addEventListener('resize',()=>{if(mq.matches)align(selected(),'auto')});apply()})();</script>
+<script is:inline>(function(){var mq=matchMedia('(min-width:0px)'),calm=matchMedia('(prefers-reduced-motion: reduce)'),entry=document.querySelector('.entry'),cards=Array.from(entry.children),tabs=Array.from(document.querySelectorAll('.curve a')),timer,touching=false,goal=-1;entry.tabIndex=-1;function selected(){return Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true'))}function align(i,behavior){if(!mq.matches||!cards[i].offsetHeight)return;cards.forEach((card,n)=>{card.classList.toggle('is-current',n===i);card.inert=n!==i});entry.style.height=(cards[i].offsetHeight+16)+'px';var left=cards[i].offsetLeft-cards[0].offsetLeft;goal=behavior==='smooth'&&Math.abs(entry.scrollLeft-left)>1?i:-1;entry.scrollTo({left:left,behavior:behavior})}function apply(){document.documentElement.classList.toggle('carousel-ready',mq.matches);if(mq.matches){requestAnimationFrame(()=>align(selected(),'auto'))}else{entry.style.height=''}}tabs.forEach((tab,i)=>new MutationObserver(()=>{if(tab.getAttribute('aria-selected')==='true')requestAnimationFrame(()=>align(i,calm.matches?'auto':'smooth'))}).observe(tab,{attributes:true,attributeFilter:['aria-selected']}));function settle(){if(!mq.matches)return;clearTimeout(timer);if(touching)return;timer=setTimeout(()=>{if(goal>=0){align(goal,'auto');return}var pos=entry.scrollLeft,base=cards[0].offsetLeft,i=0;cards.forEach((c,k)=>{if(Math.abs(c.offsetLeft-base-pos)<Math.abs(cards[i].offsetLeft-base-pos))i=k});if(i!==selected())tabs[i].click();else align(i,'auto')},140)}entry.addEventListener('scroll',settle,{passive:true});entry.addEventListener('touchstart',()=>{touching=true;goal=-1;clearTimeout(timer)},{passive:true});entry.addEventListener('wheel',()=>{goal=-1},{passive:true});['touchend','touchcancel'].forEach(n=>entry.addEventListener(n,e=>{touching=e.touches.length>0;settle()},{passive:true}));window.addEventListener('beforeprint',()=>cards.forEach(c=>{c.inert=false}));window.addEventListener('afterprint',()=>cards.forEach((c,n)=>{c.inert=n!==selected()}));mq.addEventListener('change',apply);window.addEventListener('resize',()=>{if(mq.matches)align(selected(),'auto')});if(window.ResizeObserver){let w=entry.clientWidth;new ResizeObserver(()=>{if(entry.clientWidth!==w){w=entry.clientWidth;if(w)requestAnimationFrame(()=>align(selected(),'auto'))}}).observe(entry)}apply()})();</script>
 <style is:inline>@media(min-width:0px){.carousel-ready .entry{transition:none}.carousel-ready .entry>.stop:not(.is-current),.carousel-ready .entry>.stop.is-current{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none;transform-origin:top left;position:relative}.carousel-ready .entry>.stop::after{content:'';position:absolute;left:0;right:0;top:var(--fade-top,100%);bottom:0;background:linear-gradient(to bottom,transparent,#fff 30px,#fff);opacity:var(--fade-opacity,0);pointer-events:none}}</style>
-<script is:inline>(function(){const mq=matchMedia('(min-width:0px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),entry=document.querySelector('.entry'),cards=Array.from(entry.children);let queued=false;function draw(){queued=false;if(!mq.matches){cards.forEach(c=>{c.style.opacity='';c.style.transform='';c.style.boxShadow='';c.style.removeProperty('--fade-top');c.style.removeProperty('--fade-opacity')});return}const base=cards[0].offsetLeft,step=cards[1].offsetLeft-base,pos=Math.max(0,Math.min(cards.length-1,entry.scrollLeft/step)),lo=Math.floor(pos),hi=Math.min(cards.length-1,lo+1),t=pos-lo,h=cards[lo].offsetHeight*(1-t)+cards[hi].offsetHeight*t;entry.style.height=(h+16)+'px';cards.forEach((c,i)=>{const near=Math.max(0,1-Math.abs(pos-i)),visible=Math.min(c.offsetHeight,h),diff=Math.max(0,c.offsetHeight-h);c.style.opacity=reduce.matches?'1':String(0.65+0.35*near);c.style.transform=reduce.matches?'':`scale(${0.97+0.03*near})`;c.style.boxShadow=reduce.matches?'':`5px 5px 0 color-mix(in srgb, var(--khaki) ${near*100}%, transparent)`;c.style.setProperty('--fade-top',`${Math.max(0,visible-30)}px`);c.style.setProperty('--fade-opacity',String(Math.min(1,diff/30)))})}function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}entry.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);mq.addEventListener('change',schedule);reduce.addEventListener('change',schedule);requestAnimationFrame(schedule)})();</script>
+<script is:inline>(function(){const mq=matchMedia('(min-width:0px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),entry=document.querySelector('.entry'),cards=Array.from(entry.children);let queued=false;function draw(){queued=false;if(!mq.matches){cards.forEach(c=>{c.style.opacity='';c.style.transform='';c.style.boxShadow='';c.style.removeProperty('--fade-top');c.style.removeProperty('--fade-opacity')});return}const base=cards[0].offsetLeft,step=cards[1].offsetLeft-base;if(!(step>0))return;const pos=Math.max(0,Math.min(cards.length-1,entry.scrollLeft/step)),lo=Math.floor(pos),hi=Math.min(cards.length-1,lo+1),t=pos-lo,h=cards[lo].offsetHeight*(1-t)+cards[hi].offsetHeight*t;entry.style.height=(h+16)+'px';cards.forEach((c,i)=>{const near=Math.max(0,1-Math.abs(pos-i)),visible=Math.min(c.offsetHeight,h),diff=Math.max(0,c.offsetHeight-h);c.style.opacity=reduce.matches?'1':String(0.65+0.35*near);c.style.transform=reduce.matches?'':`scale(${0.97+0.03*near})`;c.style.boxShadow=reduce.matches?'':`5px 5px 0 color-mix(in srgb, var(--khaki) ${near*100}%, transparent)`;c.style.setProperty('--fade-top',`${Math.max(0,visible-30)}px`);c.style.setProperty('--fade-opacity',String(Math.min(1,diff/30)))})}function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}entry.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);mq.addEventListener('change',schedule);reduce.addEventListener('change',schedule);if(window.ResizeObserver){const seen=new ResizeObserver(schedule);cards.forEach(c=>seen.observe(c))}requestAnimationFrame(schedule)})();</script>
 </body>
 </html>
