@@ -2,7 +2,6 @@
 title: "2026 Recap"
 date: 2026-12-26
 description: "I got shingles in February, and everything just fell apart right after."
-readTime: "4 min read"
 image: "/blog/images/2026-recap/hero.jpeg"
 tags: [Recap]
 ---
