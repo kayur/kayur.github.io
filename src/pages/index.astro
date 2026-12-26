@@ -2,7 +2,9 @@
 import Head from '../components/Head.astro';
 import { getPosts, urlOf } from '../lib/posts';
 
-const { years } = await getPosts();
+const { posts, years } = await getPosts();
+// Any post without a place in a year's Recap or Goals is listed by title below the years, so nothing goes missing.
+const others = posts.filter((post) => !years.some((y) => y.recap === post || y.goals === post));
 ---
 <!doctype html>
 <html lang="en" data-path="pixel" data-type="hybrid" data-phone="overview" data-fx="play">
@@ -112,14 +114,17 @@ const { years } = await getPosts();
 <section id="blog" aria-labelledby="blog-h">
 <h2 id="blog-h">Blog</h2>
 <p>I try to set goals for each year and then recap how it went. Sometimes the goals are late. </p>
-<div class="lanes" style={`--years:${years.length}`}>{([['goals', 'Goals'], ['recap', 'Recap']] as const).map(([kind, label]) => (
-<div class="lane"><p id={`lane-${kind}`}>{label}</p><ul aria-labelledby={`lane-${kind}`}>{years.map((y) => {
-  const post = y[kind];
-  return post
-    ? <li><a href={urlOf(post)}>{y.year}<span class="visually-hidden">{' '}{label}</span></a></li>
-    : <li class="none" aria-hidden="true">–</li>;
-})}</ul></div>
-))}</div>
+<ul class="by-year">{years.map((y) => (
+  <li><span class="year" aria-hidden="true">{y.year}</span>{([['recap', 'Recap'], ['goals', 'Goals']] as const).map(([kind, label]) => {
+    const post = y[kind];
+    return post
+      ? <span><a href={urlOf(post)}><span class="visually-hidden">{y.year}{' '}</span>{label}</a></span>
+      : <span class="none" aria-hidden="true">–</span>;
+  })}</li>
+))}</ul>
+{others.length > 0 && <ul class="by-year others">{others.map((post) => (
+  <li><span class="year">{post.data.date.getUTCFullYear()}</span><a href={urlOf(post)}>{post.data.title}</a></li>
+))}</ul>}
 </section>
 <section id="interns" aria-labelledby="interns-h">
   <h2 id="interns-h">Interns mentored</h2>

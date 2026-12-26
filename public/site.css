@@ -984,27 +984,34 @@ a:hover,
   outline-color: var(--ink);
 }
 
-/* Goals and recaps: each named once, with the years lined up underneath each other. */
-.lanes {
+/* Blog: one group per year, newest first, reading across. The two links sit close together, away from the year. */
+.by-year {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 12px;
   margin-top: 10px;
   font-size: 14px;
+  line-height: 28px;
   font-variant-numeric: tabular-nums;
 }
-.lane {
+.by-year li {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  line-height: 28px;
+  grid-template-columns: 49px 49px 1fr;
 }
-.lane ul {
-  display: grid;
-  grid-template-columns: repeat(var(--years), 1fr);
-}
-.lane p,
-.lane .none {
+.by-year .year,
+.by-year .none {
   color: var(--soft);
 }
-.lane a {
-  display: inline-block;
+/* Posts that are neither goals nor a recap: the year, then the title. */
+.by-year.others {
+  display: block;
+  margin-top: 0;
+}
+.others li {
+  grid-template-columns: 49px 1fr;
+}
+.others a {
+  justify-self: start;
 }
 
 /* Citations: the title leads, the rest is quieter. */
@@ -1031,14 +1038,13 @@ a:hover,
   font-size: 15px;
 }
 @media (max-width: 560px) {
-  .lane {
-    grid-template-columns: 56px 1fr;
+  .by-year {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .lane + .lane {
-    margin-top: 6px;
-  }
-  .lane ul {
-    grid-template-columns: repeat(5, 1fr);
+}
+@media (max-width: 339px) {
+  .by-year {
+    grid-template-columns: 1fr;
   }
 }
 
