@@ -5,8 +5,6 @@ description: "I know, I know — it’s almost March. The year started off busy,
 readTime: "5 min read"
 tags:
   - Goals
-  - Life
-  - Family
 image: "/blog/images/2025-goals/1.png"
 ---
 

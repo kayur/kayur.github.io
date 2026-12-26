@@ -5,8 +5,6 @@ description: "A very late set of goals for the year: remodeling, comedy, kids gr
 readTime: "5 min read"
 tags:
   - Goals
-  - Life
-  - Family
 image: "/blog/images/2026-goals/1.png"
 ---
 
