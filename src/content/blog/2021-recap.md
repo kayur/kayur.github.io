@@ -2,7 +2,6 @@
 title: "2021 Recap"
 date: 2022-01-02
 description: "I moved into my childhood home and spent four months watching my dad die. Losing a parent is a (mostly) universal human experience. Other…"
-readTime: "4 min read"
 image: "/blog/images/2021-recap/1.jpeg"
 tags:
   - Recap

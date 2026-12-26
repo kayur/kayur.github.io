@@ -2,7 +2,6 @@
 title: "New Years Goals"
 date: 2018-01-20
 description: "I have a mental block when it comes to writing. It’s crippling. I sit around and feel sorry for myself. I thrash between playing video…"
-readTime: "5 min read"
 image: "/blog/images/new-years-goals/1.jpeg"
 tags:
   - Goals

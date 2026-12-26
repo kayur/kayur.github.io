@@ -2,7 +2,6 @@
 title: "2019 Goals: Finish More Things"
 date: 2019-01-24
 description: "Let me give you a lens into my madness."
-readTime: "5 min read"
 image: "/blog/images/2019-goals-finish-more-things/1.png"
 tags:
   - Goals

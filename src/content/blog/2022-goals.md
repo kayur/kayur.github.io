@@ -2,7 +2,6 @@
 title: "2022 Goals"
 date: 2022-02-16
 description: "Last year was rough, and some of that spilled into 2022."
-readTime: "4 min read"
 image: "/blog/images/2022-goals/1.jpeg"
 tags:
   - Goals

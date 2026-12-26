@@ -2,7 +2,6 @@
 title: "2025 Recap"
 date: 2025-12-30
 description: "No pretty charts this year. I declared tracking bankruptcy sometime in September, too many things to keep up with, from date nights to meat meals to sleep scores. And work and..."
-readTime: "4 min read"
 image: "/blog/images/2025-recap/1.jpeg"
 tags:
   - Recap

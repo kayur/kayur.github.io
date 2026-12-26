@@ -2,7 +2,6 @@
 title: "2023 Recap"
 date: 2024-01-01
 description: "Lots of changes on the Botel front. Cat published her book and went on book tour. I quit my job and t̶o̶o̶k̶ ̶a̶ ̶b̶r̶e̶a̶k̶ started a…"
-readTime: "5 min read"
 image: "/blog/images/2023-recap/1.png"
 tags:
   - Recap

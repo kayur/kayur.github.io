@@ -2,7 +2,6 @@
 title: "2026 Goals"
 date: 2026-06-22
 description: "A very late set of goals for the year: remodeling, comedy, kids growing up, travel, fitness, and making things."
-readTime: "5 min read"
 tags:
   - Goals
 image: "/blog/images/2026-goals/1.png"

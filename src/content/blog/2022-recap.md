@@ -2,7 +2,6 @@
 title: "2022 Recap"
 date: 2022-12-29
 description: "Thanks 2022, I almost forgot what it was like to do normal things like hang out with friends, go on vacation, eat at a restaurant, etc. The…"
-readTime: "4 min read"
 image: "/blog/images/2022-recap/1.jpeg"
 tags:
   - Recap

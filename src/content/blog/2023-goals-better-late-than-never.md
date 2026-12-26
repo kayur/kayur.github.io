@@ -2,7 +2,6 @@
 title: "2023 Goals — Better Late Than Never"
 date: 2023-03-26
 description: "I know, I know. This post is late. It’s basically April. In my defense, I outlined this post in December. When I went to flesh it out, the…"
-readTime: "4 min read"
 image: "/blog/images/2023-goals-better-late-than-never/1.png"
 tags:
   - Goals

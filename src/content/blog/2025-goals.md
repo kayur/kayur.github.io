@@ -2,7 +2,6 @@
 title: "2025 Goals"
 date: 2025-02-24
 description: "I know, I know — it’s almost March. The year started off busy, and it doesn’t look like it’s slowing down anytime soon."
-readTime: "5 min read"
 tags:
   - Goals
 image: "/blog/images/2025-goals/1.png"

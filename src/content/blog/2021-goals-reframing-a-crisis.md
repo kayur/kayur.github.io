@@ -2,7 +2,6 @@
 title: "2021 Goals: Reframing a crisis"
 date: 2021-01-25
 description: "I was gonna write something witty and topical. I was; I swear. But every time I wrote something, there was coup or an impeachment or some…"
-readTime: "5 min read"
 image: "/blog/images/2021-goals-reframing-a-crisis/1.jpeg"
 tags:
   - Goals

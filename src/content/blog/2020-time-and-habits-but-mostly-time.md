@@ -2,7 +2,6 @@
 title: "2020: Time & habits, but mostly time"
 date: 2020-01-27
 description: "The workday leaves me exhausted and wondering what I did, where the day went. During the day, in the time between meetings, I find myself…"
-readTime: "5 min read"
 image: "/blog/images/2020-time-and-habits-but-mostly-time/1.jpeg"
 tags: []
 ---

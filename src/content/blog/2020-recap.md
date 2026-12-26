@@ -2,7 +2,6 @@
 title: "2020 Recap"
 date: 2020-12-29
 description: "Well, that was a disaster. I have nothing meaningful to say about our collective experience. It’s well documented."
-readTime: "5 min read"
 image: "/blog/images/2020-recap/1.jpeg"
 tags:
   - Recap

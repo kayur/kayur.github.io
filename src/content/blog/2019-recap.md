@@ -2,7 +2,6 @@
 title: "2019 Recap"
 date: 2019-12-31
 description: "It’s been an eventful year. I watched my son evolve from helpless slug into a willful agent of destruction. I presented at WWDC. I started…"
-readTime: "4 min read"
 image: "/blog/images/2019-recap/1.png"
 tags:
   - Recap

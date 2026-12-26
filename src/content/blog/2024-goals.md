@@ -2,7 +2,6 @@
 title: "2024 Goals"
 date: 2024-01-08
 description: "I caught Cat in a moment of weakness: we spent one of our recent dates discussing and hammering out our 2024 goals. This year, we have…"
-readTime: "7 min read"
 image: "/blog/images/2024-goals/1.png"
 tags:
   - Goals

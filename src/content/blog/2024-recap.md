@@ -2,7 +2,6 @@
 title: "2024 Recap"
 date: 2025-01-03
 description: "We settled into a new normal with lots of travel for Cat, a big tech job for me, and the kids transitioning schools. It was a busy year…"
-readTime: "6 min read"
 image: "/blog/images/2024-recap/1.jpeg"
 tags:
   - Recap

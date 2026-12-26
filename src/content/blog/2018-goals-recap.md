@@ -2,7 +2,6 @@
 title: "2018 Goals Recap"
 date: 2019-01-15
 description: "Last year, I set a goal to write more. I wanted to average one blog post a month. I was too optimistic. And other, unexpected priorities…"
-readTime: "2 min read"
 image: "/blog/images/2018-goals-recap/1.jpeg"
 tags:
   - Goals

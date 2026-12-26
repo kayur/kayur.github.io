@@ -59,14 +59,6 @@ html[data-type="hybrid"] {
   --lsize: 12.5px;
   --ltrack: -0.02em;
 }
-html[data-type="mono"] {
-  --body: var(--mono);
-  --size: 14px;
-  --track: -0.015em;
-  --label: var(--mono);
-  --lsize: 12.5px;
-  --ltrack: -0.02em;
-}
 * {
   box-sizing: border-box;
 }
@@ -142,12 +134,9 @@ h3 {
   font-weight: 600;
   color: var(--head);
 }
-.lab,
-.links a,
 .stop-label,
 .step button,
 .undo,
-.y,
 .papers small,
 .social,
 .soft {
@@ -170,14 +159,6 @@ h3 {
   display: block;
   flex: none;
 }
-.check {
-  background: #ecebe2;
-  border-bottom: 1px dotted var(--soft);
-}
-html[data-flags="off"] .check {
-  background: none;
-  border: 0;
-}
 
 /* Hello */
 .top {
@@ -185,18 +166,6 @@ html[data-flags="off"] .check {
 }
 .hello {
   display: flow-root;
-}
-.links {
-  float: right;
-  height: 22px;
-} /* shorter than a line, so the intro is not pushed */
-.links a {
-  margin-left: 18px;
-  padding: 8px 0;
-  text-decoration: none;
-}
-.links a:hover {
-  text-decoration: underline;
 }
 .portrait {
   position: relative;
@@ -322,31 +291,21 @@ html[data-flags="off"] .check {
   background: #fff;
 }
 .knob i,
-.knob svg,
-.knob .word {
+.knob svg {
   touch-action: pan-x;
 } /* only here, so a thumb beside a stop still scrolls the page */
-.knob .word {
-  font: 600 15px/26px var(--sans);
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-html[data-path="pixel"] .knob,
-html[data-path="mark"] .knob {
+html[data-path="pixel"] .knob {
   background: #fff;
   width: 36px;
   left: -18px;
   height: 36px;
   top: -18px;
 }
-.knob svg,
-.knob .word {
+.knob svg {
   opacity: 0.55;
 }
 .curve a:hover .knob svg,
-.curve a:hover .knob .word,
-a[aria-selected="true"] .knob svg,
-a[aria-selected="true"] .knob .word {
+a[aria-selected="true"] .knob svg {
   opacity: 1;
 }
 .stop-label {
@@ -386,12 +345,6 @@ a[aria-selected="true"] .knob .word {
   outline: 2px solid var(--link);
   outline-offset: 0;
   border-radius: 4px;
-}
-.next {
-  position: absolute;
-  right: 7%;
-  top: 20%;
-  color: var(--soft);
 }
 .rail {
   display: none;
@@ -481,27 +434,11 @@ main > section {
 main > .path {
   margin-top: 0;
 }
-
-.years {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px 16px;
-  margin-top: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.years a,
 .papers a {
   text-decoration: none;
 }
-.years a:hover,
 .papers a:hover {
   text-decoration: underline;
-}
-.years a {
-  margin-left: 10px;
-}
-.y {
-  color: var(--soft);
 }
 .interns {
   display: grid;
@@ -529,15 +466,6 @@ main > .path {
   color: var(--soft);
   white-space: nowrap;
 }
-.papers .who {
-  display: block;
-  white-space: normal;
-  margin: 2px 0 0;
-}
-.papers .who b {
-  font-weight: 500;
-  color: var(--ink);
-}
 .all {
   margin-top: 12px;
 }
@@ -553,29 +481,6 @@ footer.col {
 }
 
 /* Inner pages */
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-.nav a {
-  text-decoration: none;
-  padding: 6px 0;
-  white-space: nowrap;
-}
-.nav a:hover {
-  text-decoration: underline;
-}
-.nav > a {
-  font-weight: 600;
-  color: var(--head);
-}
-.nav div a + a {
-  margin-left: 18px;
-}
-.nav a[aria-current] {
-  color: var(--ink);
-}
 .post {
   padding-top: 28px;
 }
@@ -614,31 +519,6 @@ footer.col {
 }
 .post > section {
   margin-top: 36px;
-}
-.years.dated {
-  display: block;
-}
-.dated li {
-  display: flex;
-  padding: 6px 0;
-}
-.dated li > * {
-  flex: none;
-}
-.dated li a {
-  margin-left: 0;
-}
-.dated .y {
-  width: 56px;
-}
-.dated .g {
-  width: 300px;
-  padding-right: 16px;
-}
-.dated small {
-  display: block;
-  font-size: 14px;
-  color: var(--soft);
 }
 .prose {
   margin-top: 24px;
@@ -732,29 +612,11 @@ footer.col {
   main > section {
     margin-top: 36px;
   }
-  .years {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .dated .y {
-    width: 48px;
-  }
-  .dated .g {
-    width: auto;
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .dated .r {
-    width: 134px;
-  }
   .prose {
     font-size: 16px;
   }
   .curve .in {
     height: 156px;
-  }
-  .next {
-    right: 3%;
-    top: 12%;
   }
 
   /* Overview: all seven at once. Seven targets of at least 44px. */
@@ -773,49 +635,8 @@ footer.col {
   .stop-label {
     font-size: 12px;
   }
-  html[data-type="mono"] .stop-label,
   html[data-type="hybrid"] .stop-label {
     letter-spacing: -0.04em;
-  }
-
-  /* Scroll: a longer line, more room, and a rail that always shows. */
-  html[data-phone="scroll"] .curve .ov {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  html[data-phone="scroll"] .curve .ov::-webkit-scrollbar {
-    display: none;
-  }
-  html[data-phone="scroll"] .curve .in {
-    width: 740px;
-    --w: 11.8%;
-  }
-  html[data-phone="scroll"] .curve a {
-    left: var(--s);
-  }
-  html[data-phone="scroll"] .curve svg.p {
-    display: none;
-  }
-  html[data-phone="scroll"] .curve svg.s {
-    display: block;
-  }
-  html[data-phone="scroll"] .stop-label {
-    font-size: var(--lsize);
-  }
-  html[data-phone="scroll"] .rail {
-    display: block;
-    height: 4px;
-    margin: 6px 20px 2px;
-    background: #ecebe2;
-  }
-  html[data-phone="scroll"] .rail i {
-    display: block;
-    height: 4px;
-    width: 53%;
-    margin-left: 47%;
-    background: var(--ink);
   }
 }
 @media (max-width: 350px) {
@@ -824,9 +645,6 @@ footer.col {
     width: 64px;
     height: 64px;
     margin-right: 15px;
-  }
-  .links a {
-    margin-left: 12px;
   }
 }
 @media print {
@@ -864,28 +682,12 @@ html[data-path="pixel"] .knob svg.icon {
 .papers.picked small strong {
   color: var(--ink);
 }
-.years,
-.years .y,
-.years a {
-  font-size: 12px;
-}
-.nav > a {
-  color: var(--link);
-}
 @media (max-width: 560px) {
   .hello {
     position: relative;
     padding-top: 30px;
   }
-  .links {
-    position: absolute;
-    top: 0;
-    right: 0;
-    float: none;
-    height: auto;
-  }
-  html[data-path="pixel"] .knob,
-  html[data-path="mark"] .knob {
+  html[data-path="pixel"] .knob {
     border-radius: 50%;
     /* a 28px white circle; the 36px press and drag area stays */
     background: radial-gradient(circle, #fff 13.5px, transparent 14px);
@@ -956,8 +758,7 @@ html[data-path="pixel"] .knob svg.icon {
 }
 a,
 .interns a,
-.papers a,
-.years a {
+.papers a {
   text-decoration: underline;
   text-decoration-color: var(--under);
   text-decoration-thickness: 1px;
@@ -969,7 +770,6 @@ a,
 a:hover,
 .interns a:hover,
 .papers a:hover,
-.years a:hover,
 .back a:hover {
   color: var(--ink);
   text-decoration: underline;

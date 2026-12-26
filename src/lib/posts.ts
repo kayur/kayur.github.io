@@ -15,24 +15,18 @@ const yearOf = (post: Post) => titleYear(post) ?? String(post.data.date.getUTCFu
 
 export interface Year { year: string; goals?: Post; recap?: Post }
 
-/** Every post newest first, the same posts paired by year, and any that belong to no year. */
+/** Every post newest first, and the goals and recaps among them paired by year. Any other post is only in `posts`. */
 export async function getPosts() {
   const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   const byYear = new Map<string, Year>();
-  const strays: Post[] = [];
   for (const post of posts) {
     const kind = isRecap(post) ? 'recap' : isGoals(post) ? 'goals' : null;
-    if (!kind) { strays.push(post); continue; }
+    if (!kind) continue;
     const year = yearOf(post);
     const entry = byYear.get(year) ?? { year };
     entry[kind] = post;
     byYear.set(year, entry);
   }
   const years = [...byYear.values()].sort((a, b) => Number(b.year) - Number(a.year));
-  return { posts, years, strays };
+  return { posts, years };
 }
-
-/** "2021 Goals: Reframing a crisis" -> "Goals: Reframing a crisis", for lists that already show the year. */
-export const shortTitle = (post: Post) =>
-  isRecap(post) ? 'Recap' : post.data.title.replace(/^\d{4}:? /, '').replace(/\s+—\s+/, ': ');
-export const hasYearInTitle = (post: Post) => !!titleYear(post);
