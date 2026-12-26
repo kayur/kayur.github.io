@@ -144,7 +144,7 @@ h3 {
 }
 .lab,
 .links a,
-.nm,
+.stop-label,
 .step button,
 .undo,
 .y,
@@ -158,7 +158,7 @@ h3 {
 .soft {
   color: var(--soft);
 }
-.vh {
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -198,7 +198,7 @@ html[data-flags="off"] .check {
 .links a:hover {
   text-decoration: underline;
 }
-.me {
+.portrait {
   position: relative;
   float: left;
   width: 96px;
@@ -207,7 +207,7 @@ html[data-flags="off"] .check {
   background: var(--khaki);
   box-shadow: 5px 5px 0 var(--khaki);
 }
-.me img {
+.portrait img {
   position: absolute;
   left: 0;
   top: 0;
@@ -215,7 +215,7 @@ html[data-flags="off"] .check {
   height: 100%;
   image-rendering: pixelated;
 }
-.me .mos {
+.portrait .mos {
   opacity: 0;
 }
 @keyframes coarse {
@@ -247,13 +247,13 @@ html[data-flags="off"] .check {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-fx="play"] .me .m12 {
+  html[data-fx="play"] .portrait .m12 {
     animation: coarse 0.7s ease-out backwards;
   }
-  html[data-fx="play"] .me .m24 {
+  html[data-fx="play"] .portrait .m24 {
     animation: finer 0.85s ease-out backwards;
   }
-  html[data-fx="play"] .me .dots {
+  html[data-fx="play"] .portrait .dots {
     animation: settle 1.05s ease-out backwards;
   }
 }
@@ -294,7 +294,7 @@ html[data-flags="off"] .check {
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
-.pt {
+.stop-point {
   position: absolute;
   left: 50%;
   width: 0;
@@ -349,7 +349,7 @@ a[aria-selected="true"] .knob svg,
 a[aria-selected="true"] .knob .word {
   opacity: 1;
 }
-.nm {
+.stop-label {
   position: absolute;
   left: -55px;
   width: 110px;
@@ -357,13 +357,13 @@ a[aria-selected="true"] .knob .word {
   line-height: 20px;
   white-space: nowrap;
 }
-.nm span {
+.stop-label span {
   border-bottom: 2px solid transparent;
 }
-.dn .nm {
+.label-below .stop-label {
   top: 20px;
 }
-.up .nm {
+.label-above .stop-label {
   top: -40px;
 }
 .curve a:hover,
@@ -373,7 +373,7 @@ a[aria-selected="true"] .knob .word {
 .curve a[aria-selected="true"] {
   font-weight: 600;
 }
-.curve a[aria-selected="true"] .nm span {
+.curve a[aria-selected="true"] .stop-label span {
   border-color: var(--ink);
 }
 .curve a[aria-selected="true"] .knob i {
@@ -724,7 +724,7 @@ footer.col {
   .top {
     padding-top: 24px;
   }
-  .me {
+  .portrait {
     width: 80px;
     height: 80px;
     margin: 5px 18px 6px 0;
@@ -770,11 +770,11 @@ footer.col {
   .curve svg.p {
     display: block;
   }
-  .nm {
+  .stop-label {
     font-size: 12px;
   }
-  html[data-type="mono"] .nm,
-  html[data-type="hybrid"] .nm {
+  html[data-type="mono"] .stop-label,
+  html[data-type="hybrid"] .stop-label {
     letter-spacing: -0.04em;
   }
 
@@ -801,7 +801,7 @@ footer.col {
   html[data-phone="scroll"] .curve svg.s {
     display: block;
   }
-  html[data-phone="scroll"] .nm {
+  html[data-phone="scroll"] .stop-label {
     font-size: var(--lsize);
   }
   html[data-phone="scroll"] .rail {
@@ -820,7 +820,7 @@ footer.col {
 }
 @media (max-width: 350px) {
   /* the smallest phones: keep the greeting on one line */
-  .me {
+  .portrait {
     width: 64px;
     height: 64px;
     margin-right: 15px;

@@ -3,7 +3,7 @@
    Mouse: on hover. Touch: on tap. Keyboard: the button inside it. Reduced motion: a plain swap.
    Without this script the page shows the one picture it always had. */
 (function () {
-  var me = document.querySelector('.me'), img = me && me.querySelector('.dots'); if (!img || !window.HTMLCanvasElement) return;
+  var me = document.querySelector('.portrait'), img = me && me.querySelector('.dots'); if (!img || !window.HTMLCanvasElement) return;
   var PICS = [
     { src: img.getAttribute('src'), alt: img.alt },
     { src: '/portrait/blue-shirt.png', alt: 'Kayur in turquoise glasses, eyes and mouth wide open, drawn in dots' },
@@ -19,7 +19,7 @@
   var cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true }), frame = cx.createImageData(N, N);
   cv.width = cv.height = N; cv.className = 'static'; cv.setAttribute('aria-hidden', 'true'); cv.hidden = true; me.appendChild(cv);
   var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'another'; btn.setAttribute('aria-label', 'Show a different picture'); me.appendChild(btn);
-  var said = document.createElement('span'); said.className = 'vh'; said.setAttribute('role', 'status'); me.appendChild(said);
+  var said = document.createElement('span'); said.className = 'visually-hidden'; said.setAttribute('role', 'status'); me.appendChild(said);
 
   // A picture (or noise) split into bands, from the broadest shapes to the finest detail. The bands add back up to it exactly.
   var BLUR = [11, 5.5, 2.7, 1.2], AMP = [0.26, 0.3, 0.32, 0.36, 0.5];

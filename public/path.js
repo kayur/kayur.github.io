@@ -40,12 +40,12 @@ window.PathPlay = (function () {
   function draw() {
     if (!hooks) return; var k = key(), s = st(), g = document.querySelector('.ln.' + k), h = shapes(k, curve(k));
     ['wide', 'near', 'line'].forEach(function (n) { g.querySelector('.' + n).setAttribute('d', h[n]); });
-    s.stops.forEach(function (p) { var a = tab(p.stop); a.style.left = (xAt(k, p.u) * 100).toFixed(2) + '%'; a.querySelector('.pt').style.top = (py(p.v) / 164 * 100).toFixed(2) + '%'; });
+    s.stops.forEach(function (p) { var a = tab(p.stop); a.style.left = (xAt(k, p.u) * 100).toFixed(2) + '%'; a.querySelector('.stop-point').style.top = (py(p.v) / 164 * 100).toFixed(2) + '%'; });
     s.dots.forEach(function (d) { d.el.style.left = (xAt(k, d.u) * 100).toFixed(2) + '%'; d.el.style.top = (py(d.v) / 164 * 100).toFixed(2) + '%'; });
   }
   function tab(i) { return tabs[N - 1 - i]; } // the page lists them newest first
   function px(p) { var k = key(); return [xAt(k, p.u) * layer.clientWidth, py(p.v) * layer.clientHeight / 164]; }
-  function box(p, at) { var a = tab(p.stop), w = Math.max(a.querySelector('.nm span').offsetWidth, 30) / 2 + 1, r = key() === 'p' ? 14 : 18, up = a.classList.contains('up'); return [at[0] - w, at[1] - (up ? 40 : r), at[0] + w, at[1] + (up ? r : 40)]; }
+  function box(p, at) { var a = tab(p.stop), w = Math.max(a.querySelector('.stop-label span').offsetWidth, 30) / 2 + 1, r = key() === 'p' ? 14 : 18, up = a.classList.contains('label-above'); return [at[0] - w, at[1] - (up ? 40 : r), at[0] + w, at[1] + (up ? r : 40)]; }
   function free(p, u, v) { // room for the icon and its label, inside the drawing, clear of the other stops
     var k = key(), at = [xAt(k, u) * layer.clientWidth, py(v) * layer.clientHeight / 164], b = box(p, at); if (b[0] < 2 || b[2] > layer.clientWidth - 2) return false;
     return st().stops.every(function (o) { if (o === p) return true; var c = box(o, px(o)); return b[2] <= c[0] || b[0] >= c[2] || b[3] <= c[1] || b[1] >= c[3]; });
@@ -93,7 +93,7 @@ window.PathPlay = (function () {
   function init(h) {
     hooks = h; tabs = [].slice.call(document.querySelectorAll('.curve a')); var cv = document.querySelector('.curve'); states = { d: fresh('d'), p: fresh('p') };
     layer = document.createElement('div'); layer.className = 'bends'; layer.setAttribute('role', 'group'); layer.setAttribute('aria-label', 'Shaping circles. Optional, only for play.'); cv.appendChild(layer);
-    bar = document.createElement('div'); bar.className = 'vh pathhelp'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Change the path. Optional, only for play.');
+    bar = document.createElement('div'); bar.className = 'visually-hidden pathhelp'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Change the path. Optional, only for play.');
     bar.innerHTML = '<p>To reshape the path, use Shift and the arrow keys on a stop, or the arrow keys on a circle. Refresh the page to restore it.</p><p role="status"></p>';
     cv.after(bar); said = bar.querySelector('[role=status]');
     tabs.forEach(function (a, n) {
