@@ -22,7 +22,7 @@ const { title, date, description, image } = post.data;
         <slot />
       </div>
       <nav class="turn" aria-label="More posts">{older && <a href={urlOf(older)}><small>Older</small>{older.data.title}</a>}{newer && <a href={urlOf(newer)}><small>Newer</small>{newer.data.title}</a>}</nav>
-      <p class="all"><a href="/blog/all/">All posts</a></p>
+      <p class="all"><a href="/#blog">All posts</a></p>
     </main>
     <footer></footer>
   </body>

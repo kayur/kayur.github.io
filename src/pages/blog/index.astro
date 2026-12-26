@@ -1,6 +1,6 @@
 ---
 // "Blog" means the most recent post. The newest date wins, so a new Markdown file moves this by itself.
-// The full list is at /blog/all/.
+// The full list is on the homepage, at /#blog.
 import { getPosts, urlOf } from '../../lib/posts';
 
 const latest = urlOf((await getPosts()).posts[0]);
