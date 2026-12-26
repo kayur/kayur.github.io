@@ -18,14 +18,14 @@ Here’s my simple (but hard to execute) plan. First, I’m gonna figure out how
 That’s the goal — reclaim more hours of my life so I can spend them doing things I love, things I need to do. I’ll be thinking about time and habits as I work on my goals below.
 
 
-### Physical
+## Physical
 
 - **Run a marathon.** I trained for a marathon over a decade ago. I didn’t make it. I sprained my ankle a couple of months before the race, and I haven’t tried since. I feel ready now. Over the last couple of years, I’ve run several races longer than 10 miles without injury. In fact, when I stop worrying about my time and focus on having fun, I feel awesome. I feel like I could easily run more, so let’s see if I can.
 - **Regular upper body workout class for 3 mo.** I miss being strong, but I worry about restarting old activities like rock climbing, Crossfit, or circus. Reconditioning for something I used to be good at is, in my experience, disheartening. I might try something new or try to put a spin on something old so it feels new.
 - **Measure self ~1/week.** Body weight or fat percentage goals don’t work for me. My real goal is to be more fit, and awareness is a great catalyst for change. Some time ago, I kickstarted [Naked](http://nakedlabs.com), an awesome and horrific gadget that scans your body, creates a 3D mesh, and allows you to compare measurements. I’ve used it a handful of times over the years. I want to use it more often to see the effects of working out, being sedentary, overeating, dieting, etc.
 
 
-### Personal
+## Personal
 
 - **Cook lunch or dinner twice a month (1yr).** I love cooking, but it’s hard to find time. I often cook breakfast on the weekends, but eggs and bacon, while delicious, are limiting. Twice a month is enough develop staple meals that I can make quickly without feeling overwhelmed.
 
@@ -37,14 +37,14 @@ That’s the goal — reclaim more hours of my life so I can spend them doin
 - **Visit family (4 times).** My dad’s feeling better, so monthly visits seem like overkill. Visiting family is still important, once a quarter on average seems doable.
 
 
-### Creative
+## Creative
 
 - **Take a class.** I want to learn in a class setting, any class (preferably graded). It can be US History or Astronomy or Organic Chemistry. The only constraint is that it should be different than my work and expose me to people I wouldn’t normally interact with.
 - **Read 26 books (4 related to a creative hobby).** I’ve had this goal for two years now. It’s the only one I’ve been able to consistently meet. This year’s twist is to make sure I read four books related to one creative hobby.
 - **Open mic standup (6 times).** I took a stand up comedy class and performed a five minute set at the end of 2018. It was fun, and I felt a connection to the art form. I wanted to continue, but 2019 was chaotic. This year, I’m gonna try to re-engage. There are a ton of open-mic nights in Seattle where I can practice.
 
 
-### Work
+## Work
 
 - **Keep a bullet journal task list 9/12 months.** I (mostly) kept a bullet journal last year, and now [everyone is doing it](https://www.newyorker.com/culture/culture-desk/can-bullet-journaling-save-you). As a bullet journal hipster, I’ll continue to talk about how it used to be cool, while still secretly enjoying the benefits of task tracking and migration.
 - **Structured workdays / work weeks (3mo).** I want a standard process for entering and exiting work. Tasks like checking email or reading docs take all my mental space if I let them. Blocking off dedicated time for these tasks should make me more present with the rest of my work.
