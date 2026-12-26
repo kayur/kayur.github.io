@@ -57,7 +57,7 @@
     }
     cx.putImageData(frame, 0, 0);
   }
-  function pick() { var o = []; PICS.forEach(function (_, i) { if (i && i !== now) o.push(i); }); return o[Math.floor(Math.random() * o.length)]; } // one of the five, never the one showing
+  function pick() { var o = []; PICS.forEach(function (_, i) { if (i !== now) o.push(i); }); return o[Math.floor(Math.random() * o.length)]; } // any of the six, never the one showing
   function show(i, tell) { now = i; img.src = PICS[i].src; img.alt = PICS[i].alt; me.classList.add('changed'); if (tell) said.textContent = PICS[i].alt; }
   function change(tell) {
     if (busy) return; busy = true; var from = PICS[now], i = pick(), to = PICS[i];
