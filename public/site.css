@@ -1041,3 +1041,19 @@ a:hover,
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
+/* The 2026 recap only: larger section headings and lighter bold. The canonical link picks out the page. */
+html:has(link[rel="canonical"][href$="/blog/2026-recap/"]) .prose h2 {
+  margin-top: 2.2em;
+  font-size: 1.12em;
+  line-height: 1.4;
+  font-weight: 700;
+}
+html:has(link[rel="canonical"][href$="/blog/2026-recap/"]) .prose strong {
+  font-weight: 500;
+}
+html:has(link[rel="canonical"][href$="/blog/2026-recap/"])
+  .prose
+  img[src="/blog/images/2026-recap/making-gnocchi.jpg"] {
+  max-height: 420px;
+}

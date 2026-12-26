@@ -1,7 +1,7 @@
 ---
 import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
-import { longDate, urlOf, type Post } from '../lib/posts';
+import { longDate, slugOf, urlOf, type Post } from '../lib/posts';
 
 interface Props { post: Post; older?: Post; newer?: Post; goals?: Post; recap?: Post }
 
@@ -11,7 +11,7 @@ const { title, date, description, image } = post.data;
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={`${title} | Kayur Patel`} description={description} image={image} type="article" />
+    <Head title={`${title} | Kayur Patel`} description={description} image={image} type="article" twitterCard={slugOf(post) === '2026-recap' ? 'summary_large_image' : undefined} />
   </head>
   <body>
     <Header />
