@@ -52,7 +52,7 @@ I got shingles in February, and everything just fell apart right after. I declar
 
 - **Physical goals.** Shingles triggered an extended leave from work, during which I hurt both rotator cuffs while trying to get my body and head right. So I didn't do a *set of ten pull-ups*, nor could I hold a *30-second handstand*, and I must say that *my body fat* has increased, not decreased. I also became less flexible, so *my straddle width* has not increased and *my split height* has not decreased. I'm doing mostly great now, but man, this was a year, and I'm behind on physical goals. It's gonna be a big push to get me back feeling at home in this sack of bones and sinew.
 
-- **Write 2 blog posts outside these goal posts.** I barely got my midyear post up, later than I think I should have. This really had no chance this year.  
+- **Write 2 blog posts outside these goal posts.** I barely got my goal post up, later than I think I should have. This really had no chance this year.  
 
 
 
