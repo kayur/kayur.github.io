@@ -182,7 +182,10 @@ function go(i, how) {
     });
     if (how !== 'load') said.textContent = stops[i].querySelector('h3').textContent.trim();
   }
-  centre(how === 'load');
+  if (how !== 'scroll') {
+    centre(how === 'load');
+    entry.dispatchEvent(new CustomEvent('career:navigate', { detail: i }));
+  }
 }
 // Only the long phone path scrolls. Keep the chosen stop in its middle.
 function centre(instant) {
@@ -230,14 +233,138 @@ if (window.PathPlay) PathPlay.init({ XS: XS });
 var width = window.innerWidth;
 window.addEventListener('resize', function () { if (window.innerWidth === width) return; width = window.innerWidth; centre(true); rail(); });
 window.addEventListener('hashchange', function () { var i = ids.indexOf(location.hash.slice(1)); if (i >= 0) go(i); });
+entry.addEventListener('career:settle', function (e) { go(e.detail, 'scroll'); });
 go(Math.max(0, ids.indexOf(location.hash.slice(1))), 'load');
 rail();
 })();
 </script>
 <style is:inline>@media (min-width:0px){.carousel-ready .step{display:none!important}.carousel-ready .entry{position:relative;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .2s ease}.carousel-ready .entry::-webkit-scrollbar{display:none}.carousel-ready .entry>.stop{display:block!important;flex:0 0 var(--card);box-sizing:border-box;scroll-snap-align:center;margin:0;padding:12px;border:1px solid #e4e1da;border-radius:0;background:#fff;box-shadow:5px 5px 0 var(--khaki)}.carousel-ready .entry>.stop:first-child{margin-right:var(--side)}.carousel-ready .entry>.stop:last-child{margin-left:var(--side)}.carousel-ready .entry{-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}.carousel-ready .entry>.stop:not(.is-current){height:calc(100% - 16px);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}}</style>
-<script is:inline>(function(){var mq=matchMedia('(min-width:0px)'),calm=matchMedia('(prefers-reduced-motion: reduce)'),entry=document.querySelector('.entry'),cards=Array.from(entry.children),tabs=Array.from(document.querySelectorAll('.curve a')),timer,touching=false,goal=-1;entry.tabIndex=-1;function selected(){return Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true'))}function align(i,behavior){if(!mq.matches||!cards[i].offsetHeight)return;cards.forEach((card,n)=>{card.classList.toggle('is-current',n===i);card.inert=n!==i});entry.style.height=(cards[i].offsetHeight+16)+'px';var left=cards[i].offsetLeft-cards[0].offsetLeft;goal=behavior==='smooth'&&Math.abs(entry.scrollLeft-left)>1?i:-1;entry.scrollTo({left:left,behavior:behavior})}function apply(){document.documentElement.classList.toggle('carousel-ready',mq.matches);if(mq.matches){requestAnimationFrame(()=>align(selected(),'auto'))}else{entry.style.height=''}}tabs.forEach((tab,i)=>new MutationObserver(()=>{if(tab.getAttribute('aria-selected')==='true')requestAnimationFrame(()=>align(i,calm.matches?'auto':'smooth'))}).observe(tab,{attributes:true,attributeFilter:['aria-selected']}));function settle(){if(!mq.matches)return;clearTimeout(timer);if(touching)return;timer=setTimeout(()=>{if(goal>=0){align(goal,'auto');return}var pos=entry.scrollLeft,base=cards[0].offsetLeft,i=0;cards.forEach((c,k)=>{if(Math.abs(c.offsetLeft-base-pos)<Math.abs(cards[i].offsetLeft-base-pos))i=k});if(i!==selected())tabs[i].click();else align(i,'auto')},140)}entry.addEventListener('scroll',settle,{passive:true});entry.addEventListener('touchstart',()=>{touching=true;goal=-1;clearTimeout(timer)},{passive:true});entry.addEventListener('wheel',()=>{goal=-1},{passive:true});['touchend','touchcancel'].forEach(n=>entry.addEventListener(n,e=>{touching=e.touches.length>0;settle()},{passive:true}));window.addEventListener('beforeprint',()=>cards.forEach(c=>{c.inert=false}));window.addEventListener('afterprint',()=>cards.forEach((c,n)=>{c.inert=n!==selected()}));mq.addEventListener('change',apply);window.addEventListener('resize',()=>{if(mq.matches)align(selected(),'auto')});if(window.ResizeObserver){let w=entry.clientWidth;new ResizeObserver(()=>{if(entry.clientWidth!==w){w=entry.clientWidth;if(w)requestAnimationFrame(()=>align(selected(),'auto'))}}).observe(entry)}apply()})();</script>
+
 <style is:inline>@media(min-width:0px){.carousel-ready .entry{transition:none}.carousel-ready .entry>.stop:not(.is-current),.carousel-ready .entry>.stop.is-current{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none;position:relative}.carousel-ready .entry>.stop::after{content:'';position:absolute;left:0;right:0;top:var(--fade-top,100%);bottom:0;background:linear-gradient(to bottom,transparent,#fff 30px,#fff);opacity:var(--fade-opacity,0);pointer-events:none}}</style>
-<script is:inline>(function(){const mq=matchMedia('(min-width:0px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),entry=document.querySelector('.entry'),cards=Array.from(entry.children);let queued=false;function draw(){queued=false;if(!mq.matches){cards.forEach(c=>{c.style.opacity='';c.style.transform='';c.style.transformOrigin='';c.style.boxShadow='';c.style.removeProperty('--fade-top');c.style.removeProperty('--fade-opacity')});return}const base=cards[0].offsetLeft,step=cards[1].offsetLeft-base;if(!step)return;const pos=Math.max(0,Math.min(cards.length-1,entry.scrollLeft/step)),lo=Math.floor(pos),hi=Math.min(cards.length-1,lo+1),t=pos-lo,h=cards[lo].offsetHeight*(1-t)+cards[hi].offsetHeight*t;entry.style.height=(h+16)+'px';cards.forEach((c,i)=>{const near=Math.max(0,1-Math.abs(pos-i)),visible=Math.min(c.offsetHeight,h),diff=Math.max(0,c.offsetHeight-h);c.style.opacity=reduce.matches?'1':String(0.65+0.35*near);c.style.transform=reduce.matches?'':`scale(${0.97+0.03*near})`;c.style.transformOrigin=i>pos?'top right':'top left';c.style.boxShadow=reduce.matches?'':`5px 5px 0 color-mix(in srgb, var(--khaki) ${near*100}%, transparent)`;c.style.setProperty('--fade-top',`${Math.max(0,visible-30)}px`);c.style.setProperty('--fade-opacity',String(Math.min(1,diff/30)))})}function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}entry.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);mq.addEventListener('change',schedule);reduce.addEventListener('change',schedule);if(window.ResizeObserver){const seen=new ResizeObserver(schedule);cards.forEach(c=>seen.observe(c))}requestAnimationFrame(schedule)})();</script>
+<style is:inline>
+/* Keep the path visually synchronized with the fractional carousel position.
+   ARIA selection stays discrete for screen readers until the native snap settles. */
+.carousel-ready .curve a[style*="--career-weight"] {
+  color: color-mix(in srgb, var(--ink) var(--career-weight), var(--soft));
+  font-weight: 400;
+}
+.carousel-ready .curve a.career-nearest { font-weight: 600; }
+.carousel-ready .curve a[style*="--career-weight"] .knob svg { opacity: var(--career-icon-opacity); }
+.carousel-ready .curve a[style*="--career-weight"] .stop-label span {
+  border-color: color-mix(in srgb, var(--ink) var(--career-weight), transparent);
+}
+.carousel-ready .curve a:hover .knob svg, .carousel-ready .curve a:focus-visible .knob svg { opacity: 1; }
+.carousel-ready .curve a:hover, .carousel-ready .curve a:focus-visible { color: var(--ink); }
+</style>
+<script is:inline>
+(function () {
+  const entry = document.querySelector('.entry');
+  const cards = Array.from(entry.children);
+  const tabs = Array.from(document.querySelectorAll('.curve a'));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0, timer = 0, touching = false, ready = false;
+  let offsets = [], heights = [], width = 0;
+  function selected() {
+    return Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'));
+  }
+  function measure() {
+    const base = cards[0].offsetLeft;
+    offsets = cards.map(card => card.offsetLeft - base);
+    heights = cards.map(card => card.offsetHeight);
+    width = entry.clientWidth;
+  }
+  // The row is reversed: earlier cards have negative scrollLeft. Use actual
+  // snap offsets, not a positive-only scroll fraction (Safari may overscroll).
+  function position() {
+    const x = entry.scrollLeft;
+    for (let i = 0; i < offsets.length - 1; i++) {
+      const a = offsets[i], b = offsets[i + 1];
+      if (a === b) continue;
+      const t = (x - a) / (b - a);
+      if (t >= 0 && t <= 1) return i + t;
+    }
+    return Math.abs(x - offsets[0]) <= Math.abs(x - offsets[offsets.length - 1]) ? 0 : offsets.length - 1;
+  }
+  function draw() {
+    frame = 0;
+    if (!ready || !offsets.length) return;
+    const pos = position(), lo = Math.floor(pos), hi = Math.min(cards.length - 1, lo + 1), t = pos - lo;
+    const h = heights[lo] * (1 - t) + heights[hi] * t;
+    entry.style.height = (h + 16) + 'px';
+    cards.forEach((card, i) => {
+      const near = Math.max(0, 1 - Math.abs(pos - i));
+      const visible = Math.min(heights[i], h), diff = Math.max(0, heights[i] - h);
+      card.style.opacity = reduce.matches ? '1' : String(0.65 + 0.35 * near);
+      card.style.transform = reduce.matches ? '' : 'scale(' + (0.97 + 0.03 * near) + ')';
+      card.style.transformOrigin = i > pos ? 'top right' : 'top left';
+      card.style.boxShadow = reduce.matches ? '' : '5px 5px 0 color-mix(in srgb, var(--khaki) ' + (near * 100) + '%, transparent)';
+      card.style.setProperty('--fade-top', Math.max(0, visible - 30) + 'px');
+      card.style.setProperty('--fade-opacity', String(Math.min(1, diff / 30)));
+      // Crossfade the path's existing icon, text and underline in the same frame.
+      tabs[i].style.setProperty('--career-weight', (near * 100) + '%');
+      tabs[i].style.setProperty('--career-icon-opacity', String(0.55 + 0.45 * near));
+      tabs[i].classList.toggle('career-nearest', i === Math.round(pos));
+    });
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(draw); }
+  function commit() {
+    clearTimeout(timer);
+    if (!ready || touching) return;
+    const i = Math.round(position());
+    cards.forEach((card, n) => {
+      card.classList.toggle('is-current', n === i);
+      card.inert = n !== i;
+    });
+    if (i !== selected()) entry.dispatchEvent(new CustomEvent('career:settle', { detail: i }));
+    schedule();
+  }
+  function settleLater() {
+    clearTimeout(timer);
+    if (!touching) timer = setTimeout(commit, 140);
+  }
+  function navigate(i, behavior) {
+    if (!ready) return;
+    clearTimeout(timer);
+    entry.scrollTo({ left: offsets[i], behavior });
+    schedule();
+    settleLater();
+  }
+  entry.addEventListener('career:navigate', e => navigate(e.detail, reduce.matches ? 'auto' : 'smooth'));
+  entry.addEventListener('scroll', () => { schedule(); settleLater(); }, { passive: true });
+  entry.addEventListener('scrollend', commit, { passive: true });
+  entry.addEventListener('touchstart', () => { touching = true; clearTimeout(timer); }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(name => entry.addEventListener(name, e => {
+    touching = e.touches.length > 0;
+    settleLater();
+  }, { passive: true }));
+  window.addEventListener('beforeprint', () => cards.forEach(c => { c.inert = false; }));
+  window.addEventListener('afterprint', () => { measure(); commit(); });
+  function remeasure() {
+    const changed = entry.clientWidth !== width;
+    measure();
+    if (changed && !touching) navigate(selected(), 'auto');
+    schedule();
+  }
+  window.addEventListener('resize', remeasure);
+  reduce.addEventListener('change', schedule);
+  entry.tabIndex = -1;
+  document.documentElement.classList.add('carousel-ready');
+  measure();
+  ready = true;
+  const initial = selected();
+  cards.forEach((card, i) => {
+    card.classList.toggle('is-current', i === initial);
+    card.inert = i !== initial;
+  });
+  navigate(initial, 'auto');
+  draw();
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(remeasure);
+    observer.observe(entry);
+    cards.forEach(c => observer.observe(c));
+  }
+})();
+</script>
 <script is:inline src="/portrait.js"></script>
 </body>
 </html>
