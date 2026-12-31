@@ -6,37 +6,8 @@ window.PathPlay = (function () {
   // the unseen points travel with their dot, so one dot carries a whole loop. fan: how wide the shaded ends open.
   var C = {
     d: {stops: [[0,0.34],[1.12,0.8],[2.05,0.3],[3,0.78],[4.15,0.3],[5.05,0.88],[6,0.45]],dots: [[0.5,0.42,0],[1.57,1.14,1,[0.19,-0.46],[-0.17,-0.84]],[3.52,0.7,3],[4.62,0.04,4,[0.18,0.46],[-0.22,0.68]]],fan: 0.6},
-    p: {stops: [[0.03,0.19],[1.08,0.76],[2.06,0.31],[3,0.8],[4.05,0.52],[4.87,0.97],[6.01,1]],dots: [[2.25,0.93,1],[1.25,0.22,1]]}
+    p: {stops: [[0.03,0.19],[1.08,0.76],[1.25,0.22],[3,0.8],[4.05,0.52],[4.87,0.97],[6.01,1]],dots: [[2.25,0.93,1],[2.06,0.31,2]]}
   };
-  // Optional mobile-only review layouts: only an explicit URL parameter changes the phone layout.
-  // Keep the same milestone order, pixel icons and overall rising path.
-  var review = new URLSearchParams(location.search).get('careerPath');
-  var options = {
-    'spread': {
-      stops: [[0.03,0.19],[1.08,0.85],[2.06,0.31],[3,0.8],[4.05,0.52],[4.87,0.97],[6.01,1]],
-      dots: [[0.55,0.42,0],[3.52,0.69,3]]
-    },
-    'uw-earlier': {
-      stops: [[0.03,0.19],[1.03,0.87],[1.77,0.68],[3.12,0.8],[4.05,0.45],[4.87,0.97],[6.01,1]],
-      dots: [[2.39,0.29,2],[4.48,0.77,4]]
-    },
-    'rhythm': {
-      stops: [[0.03,0.19],[1.15,0.91],[2.12,0.37],[3.06,0.81],[4.12,0.39],[5.02,0.94],[6.01,1]],
-      dots: [[2.58,0.61,2],[5.52,1.10,5]]
-    },
-    // Relabel an existing bend as UW, retaining the original ordered control points.
-    'wave-upper': {
-      stops: [[0.03,0.19],[1.08,0.76],[2.25,0.93],[3,0.8],[4.05,0.52],[4.87,0.97],[6.01,1]],
-      dots: [[1.25,0.22,2],[2.06,0.31,2]]
-    },
-    'wave-lower': {
-      stops: [[0.03,0.19],[1.08,0.76],[1.25,0.22],[3,0.8],[4.05,0.52],[4.87,0.97],[6.01,1]],
-      dots: [[2.25,0.93,1],[2.06,0.31,2]]
-    }
-  };
-  if (Object.prototype.hasOwnProperty.call(options, review)) {
-    C.p = options[review];
-  }
   var N = 7, NAMES = ['CMU', 'Stanford', 'UW', 'Google', 'Apple', 'Malleable', 'Meta'], REACH = 1.5;
   var hooks, layer, bar, said, tabs, states = {}, active = null, W = { d: 960, p: 390 };
   var py = function (v) { return 120 - v * 74; };
